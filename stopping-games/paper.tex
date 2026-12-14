@@ -1,0 +1,1152 @@
+% Standalone source. Compile twice with pdflatex.
+\documentclass[11pt,a4paper]{article}
+\usepackage{cmap}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=27mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{microtype}
+\usepackage{xcolor}
+\definecolor{inkblue}{RGB}{22,63,101}
+\usepackage[colorlinks=true,allcolors=inkblue]{hyperref}
+\hypersetup{pdftitle={Approximate equilibria in multiplayer stopping games},
+ pdfsubject={Discrete time and arbitrary public filtrations},pdfauthor={Dimitris Moustakas}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\R}{\mathbb R}
+\newcommand{\F}{\mathcal F}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\norm}[1]{\lVert #1\rVert_\infty}
+\newcommand{\pass}{\mathrm{pass}}
+\newcommand{\Z}{\mathcal Z}
+\numberwithin{equation}{section}
+\raggedbottom
+\setlength{\emergencystretch}{1em}
+\setlength{\parindent}{1.4em}
+\widowpenalty=5000
+\clubpenalty=5000
+\begin{document}
+
+\begin{center}
+  {\LARGE\bfseries Approximate equilibria in\\[.12em] multiplayer stopping games\par}
+  \vspace{.7em}
+  {\large Dimitris Moustakas\par}
+  \vspace{.35em}
+  {\small 12 December 2026\par}
+\end{center}
+
+\begin{abstract}
+We prove existence of $\eps$-Nash equilibria for every $\eps>0$ in
+discrete-time stopping games with finitely many players and an
+arbitrary public filtration. We assume uniform integrability of the
+payoffs at bounded stopping times and an integrable payoff if no one
+stops. After a fixed finite date the equilibrium prescribes waiting
+forever, although a deviator may stop at any date. We choose countably
+many forecasts of the entire sequence of payoff tables. Conditional
+on all of them failing, the filtration satisfies the atomlessness
+hypothesis of Simon, Solan and Tomkowicz. Where a forecast succeeds,
+we use equilibria for deterministic sequences of tables. For
+deterministic sequences, we extend the Brouwer degree argument for
+quitting games by treating a finite interval of dates as a single game.
+\end{abstract}
+
+\section{Introduction and result}\label{sec:main}
+
+In a discrete-time stopping game the players choose randomized
+stopping times with respect to a common filtration. If the first
+stop occurs at date $t$, the players receive the payoff vector
+specified in the table at $t$ for the set of players who stop then.
+
+Shmaya and Solan \cite{ss} proved the existence of $\eps$-Nash
+equilibria for two players. Simon, Solan and Tomkowicz
+\cite[Theorems~2.11 and~2.12]{sst} proved existence for three players
+under any public filtration and for any finite number of players under
+a conditionally atomless filtration.
+
+We settle the case they left open, that of four or more players
+under an arbitrary filtration. In Section~\ref{sec:reduce} we
+deduce the general result from their Theorem~2.11 and the case of
+a trivial filtration.
+
+When the filtration is trivial, the players know the entire sequence
+of payoff tables in advance. A constant sequence gives a quitting
+game \cite{quitting}. Even two alternating tables pose a difficulty.
+Let the table be $A$ on even dates and $B$ on odd dates. Suppose
+the players use an $\eps$-equilibrium of the quitting game with
+table $A$ on the even dates and wait on the odd ones. Whenever play
+reaches an odd date, any player can stop there alone. Her payoff
+for doing so is given by $B$, on which the equilibrium inequalities
+for $A$ impose no restriction.
+
+\subsection{The game}
+
+Let $I=\{1,\ldots,n\}$ with $2\le n<\infty$, and let $(\F_t)_{t\ge0}$
+be a filtration on $(\Omega,\F,\Prob)$ in discrete time. Write
+$\F_\infty=\sigma(\bigcup_t\F_t)$. The table
+$X_t=(X_{S,t})_{\varnothing\ne S\subseteq I}$ is $\F_t$-measurable,
+with $X_{S,t}\in\R^n$. At date $t$ all players have information $\F_t$.
+A strategy for player $i$ is an adapted process $(p_{i,t})_{t\ge0}$
+of stopping probabilities. If play reaches $t$, player $i$ stops
+when a fresh uniform draw on $[0,1]$ is below $p_{i,t}$. We take
+these private draws on an independent product space and use $\Prob$
+also for the joint law.
+
+If the first stop occurs at $t$ and the players stopping then form
+$S$, the payoff vector is $X_{S,t}$. If nobody ever stops the payoff
+is an integrable $\F_\infty$-measurable vector $\chi$, which may be
+zero. Write $u(p)$ for the expected payoff vector. An
+$\eps$-Nash equilibrium is a profile $p$ with
+\[
+  \operatorname{Reg}(p):=\max_{i\in I}\sup_{q_i}
+    \bigl(u_i(q_i,p_{-i})-u_i(p)\bigr)\le\eps ,
+\]
+where $q_i$ ranges over all strategies of player $i$.
+
+Put $V_t=\max_{S\ne\varnothing}\norm{X_{S,t}}$. We assume that
+$(V_t)$ is of class~$(D)$, meaning that the family of $V_T$ over
+bounded stopping times $T$ of the public filtration is uniformly
+integrable. Equivalently,
+\begin{equation}\label{eq:D}
+   \lim_{M\to\infty}\ \sup_{T\ \mathrm{bounded}}\E[(V_T-M)_+]=0 .
+\end{equation}
+
+\begin{theorem}\label{thm:main}
+Under \eqref{eq:D}, for every $\eps>0$ there exist an
+$\eps$-Nash equilibrium $p$ and a deterministic date $H<\infty$
+such that $p_{i,t}=0$ for all $i$ and $t>H$.
+Deviations remain unrestricted.
+\end{theorem}
+
+The same profile works for every horizon $N\ge H$ if play through $N$
+without a stop pays $\E[\chi\mid\F_N]$. Indeed, a deviation in that game
+extends to the infinite game by waiting forever after $N$. The expected
+payoff is unchanged, as the event of survival through $N$ depends only
+on $\F_N$ and the private draws through $N$.
+
+The usual hypothesis $\E[\sup_t V_t]<\infty$ implies \eqref{eq:D}
+by domination. To see that the converse fails, let
+$Z_t=2^t\one_{\{\text{the first }t\text{ fair coin tosses are heads}\}}$
+under the natural filtration of independent tosses, and take
+$V_t=Z_t/(t+1)$. For every bounded stopping time $T$, $\E[Z_T]=1$
+by the martingale property. For $M\ge 2^k$ the contribution to
+$\E[(V_T-M)_+]$ comes only from $T>k$ and is at most $1/(k+2)$.
+Yet on the event that the first tail occurs on toss $k+1$, the
+supremum is at least $2^k/(k+1)$. Summing over $k$ gives infinite
+expectation.
+
+\subsection{The deterministic problem}
+
+Suppose the sequence of tables is deterministic and the players
+receive no public signals. Write $r_{S,t}$ for the payoff vector
+when the first stop occurs at $t$ and the players stopping then
+form $S$. Write $x\in\R^n$ for the payoff if everyone waits forever.
+
+At each date there is only one history at which the game is still
+in progress. Player $i$ can therefore sample in advance the first
+date $T_i$ at which her strategy prescribes stopping along this
+history, with $T_i=\infty$ if she never stops. Conversely, a law of
+$T_i$ can be played by stopping at each date $t$ with probability
+$\Prob(T_i=t\mid T_i\ge t)$ whenever the conditioning event has
+positive probability. The players sample their dates independently.
+By linearity in the deviating player's law, pure dates suffice to
+compute the supremum of her payoffs. A profile has a \emph{common
+deadline} if some finite $H$ satisfies $\Prob(T_i\le H)=1$ for every $i$.
+
+\begin{proposition}\label{prop:det}
+For every bounded deterministic sequence of payoff tables, every
+$x\in\R^n$ and every $\eps>0$, there exists an $\eps$-Nash equilibrium
+in independent date laws. If distinct players $i,j$ satisfy
+\begin{equation}\label{eq:cross}
+    \liminf_{t\to\infty} r_{\{j\},t}^i
+       \le \limsup_{t\to\infty} r_{\{i\},t}^i ,
+\end{equation}
+then for every $\eps>0$ there is a profile with a common deadline
+that is an $\eps$-Nash equilibrium simultaneously for all $x\in\R^n$.
+\end{proposition}
+
+In Theorem~\ref{thm:main} each player's stopping date belongs to
+$\{0,\ldots,H\}\cup\{\infty\}$. A common deadline in
+Proposition~\ref{prop:det} excludes $\infty$ from every prescribed
+law. Every unilateral deviator then faces an opponent who will stop
+by $H$ if play continues that long. This explains why the same
+profile can work for all $x$.
+
+\subsection{Proof strategy}
+
+A single observation can refute a forecast of the entire sequence
+of tables, yet no finite number of observations need confirm it.
+In Section~\ref{sec:reduce} we choose a countable list of forecasts.
+Conditional on all of them failing, every forecast has probability
+zero of success. This gives the conditional atomlessness needed for
+\cite[Theorem~2.11]{sst}. Where a forecast succeeds we apply
+Proposition~\ref{prop:det} to the path it predicts. At a sufficiently
+late finite date the players can identify the first correct forecast,
+or the absence of one, with arbitrarily small probability of error.
+
+For a constant table the deterministic game is a quitting game.
+The proof in \cite{quitting} studies the equilibria of a single date
+as the payoff for continuing varies. With several recurring tables,
+a player waiting for one to reappear may prefer to stop at an
+intervening date. We retain every date in a finite interval as a
+separate action. A player may also pass. If all pass, they receive
+$w$. Write $H_P(w)$ for the payoff under a profile $P$ on the interval.
+
+Suppose \eqref{eq:cross} holds and regret among profiles with a common
+deadline is bounded away from zero. For each date $u$ we assign a
+payoff $w$ to reaching $u$ and minimize a weighted difference between
+regret and the probability of stopping before $u$. Write $F_u(w)$ for
+the minimum. In Section~\ref{sec:det} we obtain $F_u(H_P(w))>F_v(w)$
+for equilibria $P$ on $[u,v)$ with positive probability of stopping
+and continuation payoffs in a suitable set.
+
+We need the \emph{same} function on both sides. Choosing endpoints
+at which the functions are uniformly close leaves an error that may
+exceed the entire increase when stopping is unlikely. After rounding,
+we can choose intervals containing every recurring table. In
+Section~\ref{sec:interval} we consider equilibria on these intervals
+as the probability of stopping tends to zero. Conditional on a stop,
+the probability that two or more players chose finite dates tends to
+zero as well. On all sufficiently late intervals, each date a player
+uses maximizes her payoff from stopping alone. We prove that the
+function increases towards each such solo payoff.
+
+We can now fix one interval and follow the components of the
+superlevel sets of a single function. For a continuation payoff in
+one component, we count by Brouwer degree the equilibria whose payoffs
+lie in that component. When $d$ components merge, the contributions
+from equilibria with positive probability of stopping simply add.
+If everyone strictly prefers to pass against opponents who pass,
+the equilibrium in which everyone passes is counted $d$ times before
+the merger and once afterwards. In Section~\ref{sec:degree} this
+gives a bound on the degree of each component that contradicts the
+total degree of one.
+
+\section{From deterministic paths to arbitrary filtrations}\label{sec:reduce}
+
+\subsection{Reduction to finitely many tables}\label{sec:finite}
+
+Clip all entries of the tables and of $\chi$ to $[-M,M]$. Fix a
+profile and the private draws. The first stop $\theta$ is then a
+public stopping time, possibly infinite. On $\{\theta<\infty\}$
+the clipping error is at most $(V_\theta-M)_+$. Apply Fatou's
+lemma to $(V_{\theta\wedge k}-M)_+$ and integrate over the draws.
+Including the event of perpetual continuation, the expected error
+is bounded by
+\[
+ \sup_{T\ \mathrm{bounded}}\E[(V_T-M)_+]
+        +\E[(\norm{\chi}-M)_+]\ \longrightarrow\ 0
+         \qquad\text{by \eqref{eq:D}.}
+\]
+This also proves integrability of the payoff under every profile.
+Any uniform payoff error costs at most twice that amount in regret.
+
+For the bounded game subtract $\E[\chi\mid\F_t]$ from every entry at
+$t$ and replace $\chi$ by zero, as in \cite[Remark~2.5]{sst}. This
+subtracts $\E[\chi]$ from every expected payoff, since with the
+draws fixed $\{\theta=t\}\in\F_t$. Rounding the resulting tables
+to a finite grid costs at most the mesh in payoffs. We may thus
+assume finitely many tables, a common bound $M$ and payoff zero
+at infinity.
+
+It now suffices to find arbitrarily small regret. For any fixed
+profile, let $\theta_i$ be the first date player $i$ would stop along
+continued play, allowing $\infty$. Set all prescribed stopping
+probabilities after $H$ to zero. Coupling the private draws, the
+change in prescribed payoffs and in payoffs against any fixed
+deviation is bounded in expectation by
+\[
+     2M\sum_i\Prob(H<\theta_i<\infty)\ \longrightarrow\ 0 .
+\]
+For a deviation only the opponents' dates need be included in this
+sum. Thus the finite bound on prescribed stopping opportunities in
+Theorem~\ref{thm:main} follows as well.
+
+\subsection{Forecasts of the entire path}
+
+A filtration is conditionally atomless if for each $t$ and
+$B\in\F_\infty$ there is $B'\in\F_\infty$ with $B'\subseteq B$ and
+\[
+  0<\Prob(B'\mid\F_t)<\Prob(B\mid\F_t)
+  \quad\text{almost surely on }\{\Prob(B\mid\F_t)>0\}.
+\]
+It suffices below to construct a conditional half of each $B$.
+
+Encode the infinite sequence of tables by an $\F_\infty$-measurable
+real $Y\in[0,1]$. For example, represent the $m$ tables by the digits
+$0,\ldots,m-1$ in base $m+1$. The space of all sequences then has
+compact image and the inverse on that image is continuous. A
+\emph{forecast} is a $[0,1]$-valued random variable $Z$ measurable
+with respect to $\F_t$ for some finite deterministic $t$. It
+succeeds on the event $\{Y=Z\}$.
+
+\begin{lemma}\label{lem:split}
+There are forecasts $Z_1,Z_2,\ldots$ such that, on writing
+\[
+  A=\bigcup_{j\ge1}\{Y=Z_j\},\qquad C=\Omega\setminus A,
+\]
+the filtration under $\Prob_C=\Prob(\,\cdot\mid C)$ is conditionally
+atomless whenever $\Prob(C)>0$.
+\end{lemma}
+
+\begin{proof}
+Let $a$ be the supremum of the probabilities of countable unions of
+success events. For each $k\ge1$ choose such a union of probability at
+least $a-1/k$. Pooling their forecasts gives a countable family with
+union $A$ of probability $a$. For this $A$, every
+forecast $Z$ satisfies
+\begin{equation}\label{eq:noatom}
+              \Prob(C\cap\{Y=Z\})=0,
+\end{equation}
+since otherwise adding $Z$ would increase the probability.
+
+Suppose $\Prob(C)>0$. Fix $t$ and $B\in\F_\infty$. Work under
+$\Prob_C$ on the original measurable space, so all $\F_t$-measurable
+versions are defined on $\Omega$. Put $h=\E_C[\one_B\mid\F_t]$.
+For rational $q\in[0,1]$
+choose versions of $h_q=\E_C[\one_B\one_{\{Y\le q\}}\mid\F_t]$
+simultaneously nondecreasing in $q$, with $h_1=h$. The forecast
+\[
+        Z=\inf\{q\in\mathbb Q\cap[0,1]\colon h_q\ge h/2\}
+\]
+satisfies
+\[
+ \E_C[\one_B\one_{\{Y< Z\}}\mid\F_t]\ \le\ h/2\ \le\
+ \E_C[\one_B\one_{\{Y\le Z\}}\mid\F_t].
+\]
+Indeed, approximate $Z$ strictly from below and above by finite-valued
+dyadic thresholds, using the empty and full events outside $[0,1]$.
+The inequalities at these thresholds follow on their $\F_t$-measurable
+level sets and pass to the limit. By \eqref{eq:noatom} equality holds
+throughout. Thus $B\cap\{Y\le Z\}$ halves the conditional probability of
+$B$ given $\F_t$. This proves conditional atomlessness in the sense of
+\cite[Definition~2.7]{sst} for every $t$.
+\end{proof}
+
+\subsection{Choosing a forecast at a finite date}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main} given Proposition~\ref{prop:det}]
+Let $J$ be the first successful forecast index on $A$, and set $J=0$
+on $C$. For any $\alpha>0$ there is a deterministic date $T$ and an
+$\F_T$-measurable $\widehat J$ taking values in $\{0,\ldots,m\}$ such that
+\begin{equation}\label{eq:guess}
+ \Prob(\widehat J\ne J)<\alpha,\qquad
+ Z_1,\ldots,Z_m\text{ are }\F_T\text{-measurable}.
+\end{equation}
+Choose $m$ with $\Prob(J>m)<\alpha/2$ and put
+$J_m=J\one_{\{J\le m\}}$. Since $J_m$ is $\F_\infty$-measurable,
+martingale convergence gives
+\[
+   \Prob(J_m=j\mid\F_t)\longrightarrow \one_{\{J_m=j\}}
+   \quad\text{almost surely},\qquad j=0,\ldots,m .
+\]
+At date $T$ let $\widehat J$ be the smallest index maximizing this
+conditional probability. For large $T$ the first $m$ forecasts are
+observable and $\Prob(\widehat J\ne J_m)<\alpha/2$, giving
+\eqref{eq:guess}.
+
+Fix $\eta>0$. On $\{\widehat J=0\}$ play from $T$ onwards an
+$\eta$-equilibrium under $\Prob_C$ given by Lemma~\ref{lem:split} and
+\cite[Theorem~2.11]{sst}. The shifted filtration has the same
+$\F_\infty$, and we use $\Prob_C$ on the original space so that the
+strategies are defined on all of $\Omega$. If $\Prob(C)=0$, any
+profile will do on $\{\widehat J=0\}$.
+
+On $\{\widehat J=j\}$, $j>0$, decode $Z_j$ and play an
+$\eta$-equilibrium of the predicted deterministic game from $T$.
+Assign a fixed path to invalid codes. To select the equilibrium as
+a Borel function of the path, enumerate the profiles of finitely
+supported rational laws on
+$\{T,T+1,\ldots\}\cup\{\infty\}$. For each such profile regret is
+Borel in the path, being a supremum over countably many pure deviations.
+These profiles are dense for the sum of the marginal total variation
+distances. For profiles at distance $r$, changing one marginal at a
+time shows that each payoff changes by at most $2Mr$, both under
+prescribed play and against any fixed pure deviation. By
+Proposition~\ref{prop:det} with $\eta/2$ we may therefore take the
+first profile with regret at most $\eta$.
+
+Fix an adapted deviation from $T$. For the payoff comparison only,
+use the equilibrium under $\Prob_C$ on $C$ and the selected
+deterministic equilibrium for the actual path on $A$. On $C$ the
+integral of the gain is at most $\eta\Prob(C)$, since the deviation
+is admissible under $\Prob_C$. On $A$, fix the public sample point
+$\omega$. The deviation induces a date law independent of the
+opponents' private draws. Its gain averaged over the private draws
+is therefore at most $\eta$.
+
+Whenever $\widehat J=J$, the prescribed profile agrees with the one
+used in the comparison. With the deviation fixed, each expected
+payoff changes by at most $2M\alpha$ by \eqref{eq:guess}. The tail
+thus has regret at most $\eta+4M\alpha$.
+
+Finally, extend the tail to date zero by backward induction, as in
+\cite[Lemma~3.1, observation (O2)]{sst}. At each earlier date use a
+Nash equilibrium of the simultaneous game with the conditional expected
+prescribed continuation payoff if all continue. Such equilibria can be
+chosen measurably. For instance, successively bisect the strategy cube,
+retaining the first closed subcube meeting the equilibrium set. For
+each fixed compact subcube the test is closed in the payoff table by
+compactness and the closed Nash graph.
+
+A player who deviates before $T$ may change the probability of
+reaching $T$ precisely on the paths where her later deviation is
+profitable. Let $d$ denote the gain from the tail part of her
+deviation in the game starting at $T$, conditional on $\F_T$.
+She can follow the prescription on $\{d\le0\}$ and deviate only
+on $\{d>0\}$. The tail bound therefore gives
+$\E[d_+]\le\eta+4M\alpha$.
+
+By backward induction, the gain from deviating only before $T$ is
+nonpositive. Let $W$ be the conditional probability given $\F_T$ of
+reaching $T$ under this deviation. Since the draws from $T$ onwards
+are fresh, the additional gain from deviating in the tail is
+\[
+                \E[Wd]\le\E[d_+]\le\eta+4M\alpha .
+\]
+Together with Section~\ref{sec:finite}, this proves the theorem.
+\end{proof}
+
+\section{Deterministic sequences and finite intervals}\label{sec:det}
+
+We prove Proposition~\ref{prop:det}. Subtract
+$\limsup_t r_{\{i\},t}^i$ from every payoff to player $i$, including
+$x_i$. Round the finite-date entries to the nearest multiple of a
+mesh $h>0$. This gives finitely many tables and changes regret by at
+most $h$, uniformly in $x$. We may take $h$ arbitrarily small.
+
+Remove a finite prefix so that every remaining table recurs infinitely
+often, and renumber dates from zero. As in Section~\ref{sec:reduce},
+a profile for this tail extends by backward induction without increasing
+regret. A common deadline is preserved. In that case the prescribed
+tail payoff is independent of $x$, so we can use the same prefix for
+all $x$.
+
+Keep the notation $r$ for the resulting tables. Before rounding,
+player $i$'s centered payoff from stopping alone is eventually below
+$h/2$ and lies in $(-h/2,h/2)$ infinitely often. Thus
+\[
+  \max_t r_{\{i\},t}^i=0,\qquad
+  \Z_i:=\{r_{\{i\},t}\colon r_{\{i\},t}^i=0\}\ne\varnothing .
+\]
+Several tables may give $i$ her best solo payoff while paying the
+other players differently. We keep all the corresponding payoff
+vectors in $\Z_i$.
+
+Under \eqref{eq:cross}, the centered payoff to $i$ when $j$ stops
+alone is below $h/2$ infinitely often before rounding. We will prove
+the common deadline assertion whenever the remaining tables satisfy
+\begin{equation}\label{eq:rec}
+       r_{\{j\},t}^i\le0\qquad\text{for some }i\ne j\text{ and }t .
+\end{equation}
+
+If \eqref{eq:rec} fails, every solo stop gives each of the other
+players a strictly positive payoff. When $x\ge0$, everyone can wait
+forever. Otherwise choose $j$ with
+$x_j<0$ and $z\in\Z_j$. Let $j$ draw uniformly from $m$ dates with
+$r_{\{j\},t}=z$, while all other players wait forever. Player $j$
+best responds. Another player $i$ can improve on $z_i>0$ only by
+tying with $j$, an event of probability at most $1/m$ under any pure
+deviation. Boundedness gives arbitrarily small regret as $m$ increases.
+Assume \eqref{eq:rec} from now on. All vector inequalities are
+coordinatewise.
+
+\subsection{Deadlines and best responses}
+
+Let $\mathcal T_u=\{u,u+1,\ldots\}\cup\{\infty\}$ and let
+$\mathcal D_u$ be the set of laws supported on a finite subset of
+$\{u,u+1,\ldots\}$. Since there are finitely many players, a profile
+starting at $u$ has a common deadline exactly when each player's law
+belongs to $\mathcal D_u$. Write $u_i(t,P_{-i})$ for player $i$'s
+payoff when she chooses $t$ against the independent laws $P_{-i}$.
+Define
+\begin{align}
+ G&=\inf_{P\in\mathcal D_0^I}\operatorname{Reg}(P),\label{eq:G}\\
+ \mu_{u,i}&=\inf_{P_{-i}\in\mathcal D_u^{I\setminus\{i\}}}
+             \ \sup_{t\in\mathcal T_u}u_i(t,P_{-i}).\label{eq:floor}
+\end{align}
+In both expressions a deviator may wait beyond the deadline, even
+forever. Since at least one opponent is certain to choose a finite
+date, neither expression depends on $x$. To prove
+Proposition~\ref{prop:det} it remains to show that $G=0$.
+
+Write $\mu_u=(\mu_{u,i})_{i\in I}$. The opponents' laws in
+\eqref{eq:floor} may depend on the player $i$ whose best payoff
+they minimize. For all starting dates $u$,
+\begin{equation}\label{eq:solo}
+  \mu_{u,i}\le\max\{0,r_{\{j\},t}^i\}
+         \qquad(i\ne j,\ \text{all }t).
+\end{equation}
+Indeed, choose $m$ occurrences of the table at $t$ after $u$. Let
+$j$ draw uniformly from these dates and let the remaining opponents
+of $i$ stop after the last of them. If $i$ stops before $j$ she
+receives at most zero, and if she stops later she receives
+$r_{\{j\},t}^i$. Any pure date ties with $j$ with probability at
+most $1/m$. Let $m$ tend to infinity.
+
+\subsection{Payoffs on a finite interval}
+
+A block $P$ on $[u,v)$ consists of independent laws on
+$\{u,\ldots,v-1\}\cup\{\pass\}$. A player who passes waits throughout
+the interval. Let $\tau_i$ be the probability that player $i$ passes
+and put
+\[
+ s(P)=\prod_i\tau_i,\qquad a(P)=1-s(P),\qquad
+ \beta_i(P)=\prod_{j\ne i}\tau_j .
+\]
+Thus $s(P)$ is the probability of survival through the interval,
+$a(P)$ the probability of absorption, and $\beta_i(P)$ the probability
+of survival if $i$ passes for sure.
+
+If everyone passes, the payoff is $w\in\R^n$. Write $H_P(w)$ for
+the prescribed payoff vector and $B_P(w)_i$ for the highest payoff
+player $i$ can obtain by choosing a date in the interval or passing.
+For a nonempty interval,
+\begin{equation}\label{eq:affine}
+  H_P(w)=h_P+s(P)w,\qquad
+  B_P(w)_i=\max\{k_i(P),\,b_i(P)+\beta_i(P)w_i\}.
+\end{equation}
+Here $h_P$ is the unconditional contribution from absorption,
+$k_i(P)$ is the best payoff from a date in the interval, and
+$b_i(P)$ is the unconditional contribution from opponents' stops
+when $i$ passes. All three are independent of $w$. On the empty
+interval $H_P$ and $B_P$ are the identity and $s(P)=1$.
+Both maps are monotone and $1$-Lipschitz in the sup norm. Hence
+the regret
+\[
+                 \rho_w(P)=\norm{B_P(w)-H_P(w)}
+\]
+is $2$-Lipschitz in $w$, uniformly over all blocks. It vanishes
+exactly when $P$ is a Nash equilibrium at $w$.
+
+Let $QP$ denote the block obtained by playing $Q$ followed by $P$
+on consecutive intervals, with independent draws in the two blocks.
+If player $i$ passes in $Q$, she faces the original laws of $P$
+upon survival. Her best continuation payoff is therefore $B_P(w)_i$.
+By \eqref{eq:affine}, only this coordinate of $B_P(w)$ enters
+her calculation in $Q$. Thus
+\[
+ H_{QP}=H_Q\circ H_P,\qquad B_{QP}=B_Q\circ B_P,\qquad
+ s(QP)=s(Q)s(P).
+\]
+The triangle inequality and the Lipschitz bound for $B_Q$ give
+\begin{equation}\label{eq:concat}
+  \rho_w(QP)\le \rho_{H_P(w)}(Q)+\rho_w(P).
+\end{equation}
+For every block $P$ on $[u,v)$,
+\begin{equation}\label{eq:mu}
+                       B_P(\mu_v)\ge\mu_u.
+\end{equation}
+Indeed, fix $i$ and $\xi>0$. From $v$ onwards append opponents'
+laws with a common deadline that hold player $i$'s best payoff to
+at most $\mu_{v,i}+\xi$. The combined opponents have a common
+deadline starting at $u$, so $i$'s best payoff is at least
+$\mu_{u,i}$ by \eqref{eq:floor}. It is at most $B_P(\mu_v)_i+\xi$
+by \eqref{eq:affine}. Let $\xi\downarrow0$.
+
+\subsection{Extending a finite prefix}\label{sec:function}
+
+Suppose that $G>0$. Choose $M\ge1$ bounding the entries of all
+the remaining tables in absolute value. Then $\mu_u\in[-M,M]^n$
+for every $u$. Put
+\[
+ D=4(M+1),\qquad L=8/G,\qquad
+ \sigma=(G/(4D))^2,\qquad 0<\gamma<\min\{1,G/8\}.
+\]
+Thus $D$ bounds the diameter of $[-M-2,M+2]^n$ in the sup norm.
+Write $\one$ for the vector of ones.
+
+For each date $u$ and continuation payoff $w$, define
+\begin{equation}\label{eq:Ft}
+ F_u(w)=\min_{Q\ \text{on}\ [0,u)}\{L\rho_w(Q)-a(Q)\}.
+\end{equation}
+The minimum exists by compactness. A Nash equilibrium of the finite
+game on $[0,u)$ gives a nonpositive value, so $-1\le F_u(w)\le0$.
+For $u=0$ we have $F_0=0$. Each $F_u$ is $2L$-Lipschitz.
+
+Let $P$ be an equilibrium on $[u,v)$ with continuation $w$.
+If we append $P$ to a prefix $Q$ with continuation $H_P(w)$,
+regret does not increase and absorption increases by $s(Q)a(P)$.
+To compare $F_u(H_P(w))$ with $F_v(w)$ we therefore need a lower
+bound on the survival probability of a minimizing prefix. We allow
+some regret in $P$ as well, since we will vary $w$ while keeping
+$P$ fixed.
+
+\begin{lemma}\label{lem:prefix}
+For $P$ on $[u,v)$ put $z=H_P(w)$. If $\norm{z}\le M+2$ and
+$z\ge\mu_u-\gamma\one$, then
+\begin{equation}\label{eq:prefix}
+      F_u(H_P(w))-F_v(w)\ \ge\ \sigma a(P)-L\rho_w(P).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+First we show that every prefix $Q$ on $[0,u)$ satisfies
+\begin{equation}\label{eq:tail}
+      G\le\rho_z(Q)+\gamma+2D\sqrt{s(Q)}.
+\end{equation}
+Replacing $z$ by play from date $u$ onwards affects the prescribed
+payoff only with probability $s(Q)$. A player who passes for sure
+can reach the continuation with higher probability. Choose $h$ with
+$\beta_h(Q)$ maximal. For $i\ne h$, independence gives
+\[
+  \beta_i(Q)^2\le\beta_i(Q)\beta_h(Q)
+       =s(Q)\prod_{j\notin\{i,h\}}\tau_j\le s(Q).
+\]
+Thus only player $h$ can raise the probability of survival above
+$\sqrt{s(Q)}$ by deviating.
+
+Fix $\xi>0$. From date $u$ onwards choose opponents' laws with a
+common deadline that hold $h$'s best payoff to at most $\mu_{u,h}+\xi$,
+and give $h$ any fixed finite date in this continuation. The resulting
+profile has a common deadline. Its prescribed payoff differs from
+$H_Q(z)$ by at most $Ds(Q)$. Since $z_h\ge\mu_{u,h}-\gamma$, the
+best payoff to $h$ rises by at most $\beta_h(Q)(\gamma+\xi)$.
+By \eqref{eq:affine}, the best payoff to every other player $i$
+rises by at most $D\beta_i(Q)\le D\sqrt{s(Q)}$. Hence
+\[
+ G\le \rho_z(Q)+Ds(Q)+\gamma+\xi+D\sqrt{s(Q)}.
+\]
+Let $\xi\downarrow0$ and use $s(Q)\le\sqrt{s(Q)}$ to get \eqref{eq:tail}.
+
+Now let $Q$ minimize \eqref{eq:Ft} at $z$. Since $F_u(z)\le0$,
+we have $\rho_z(Q)\le1/L=G/8$. By \eqref{eq:tail},
+\[
+  2D\sqrt{s(Q)}\ge G-G/8-\gamma>G/2,\qquad s(Q)\ge\sigma .
+\]
+Using $QP$ in $F_v(w)$ and applying \eqref{eq:concat} gives
+\begin{align*}
+ F_v(w)&\le L\rho_w(QP)-a(QP)\\
+       &\le L\rho_z(Q)-a(Q)+L\rho_w(P)-s(Q)a(P)\\
+       &\le F_u(z)+L\rho_w(P)-\sigma a(P). \qedhere
+\end{align*}
+\end{proof}
+
+\section{Strict increase for a single function}\label{sec:interval}
+
+In a quitting game one can append the same one-stage game to any
+finite prefix. Here the length of the prefix determines which table
+comes next. Consequently Lemma~\ref{lem:prefix} compares the values
+of two different functions. We seek an interval on which a single
+function increases from $w$ to $H_P(w)$ for every equilibrium $P$
+with $a(P)>0$.
+
+\subsection{A common set of continuation payoffs}
+
+By Arzel\`a--Ascoli and a diagonal subsequence, there are dates $t_k$
+increasing to infinity for which
+\[
+  \mu_{t_k}\longrightarrow\mu,\qquad
+  F_{t_k}\longrightarrow F\quad\text{uniformly on compact sets}.
+\]
+Thin the sequence so that each $J_k=[t_k,t_{k+1})$ contains every
+recurring table. This is possible by recurrence and finiteness.
+By \eqref{eq:rec} and \eqref{eq:solo}, $\min_i\mu_i\le0$.
+Choose $0<\delta<\gamma/2$ distinct from all $\mu_i$ and put
+\[
+   \ell=\mu-\delta\one,\qquad
+   K=\prod_i[\ell_i,M+1],\qquad
+   E=\{w\in K\colon\min_i w_i\le0\}.
+\]
+The set $E$ is nonempty and no endpoint of any coordinate interval
+equals zero. On every $J_k$ each player has a date at which her
+payoff from stopping alone is zero. Thus everyone passing is an
+equilibrium exactly when $w\ge0$, and a strict equilibrium exactly
+when $w_i>0$ for every $i$. The set $E$ consists of the points of
+$K$ where at least one player weakly prefers a finite date to passing
+when all her opponents pass.
+
+\begin{lemma}\label{lem:inv}
+For all sufficiently large $k$, every Nash equilibrium $P$ of the
+block game on $J_k$ at any $w\in K$ has $H_P(w)\in K$.
+\end{lemma}
+
+\begin{proof}
+The upper bound follows by convexity. For the lower bound we show
+$B_P(\ell)\ge\ell$ for all profiles on sufficiently late intervals.
+Let $e_k$ be the larger of $\norm{\mu_{t_k}-\mu}$ and
+$\norm{\mu_{t_{k+1}}-\mu}$. Fix a player $i$ and write
+$q=1-\beta_i(P)$ for the probability that at least one opponent
+chooses a date in $J_k$. By \eqref{eq:affine} and \eqref{eq:mu},
+\begin{equation}\label{eq:bound}
+ B_P(\ell)_i\ge \mu_{t_k,i}-\beta_i(P)(\delta+e_k)
+             \ge \ell_i+\delta q-2e_k .
+\end{equation}
+If the lower bound failed for infinitely many $k$, we could fix
+a player $i$ and take a subsequence along which
+$B_P(\ell)_i<\ell_i$. By \eqref{eq:bound} we would have $q\to0$.
+
+If $\ell_i<0$, choosing a date at which $i$ earns zero when stopping
+alone gives her at least $-Dq$, which exceeds $\ell_i$ for small $q$.
+If $\ell_i>0$, then
+$\mu_i=\ell_i+\delta>0$ and \eqref{eq:solo} implies that every
+other player's solo stop pays $i$ at least $\mu_i$. Each opponent
+draws a finite date with probability at most $q$. By independence
+the probability that at least two do so is at most $\binom{n-1}{2}q^2$.
+Passing thus gives at least
+\[
+   (1-q)\ell_i+q\mu_i-D\binom{n-1}{2}q^2\ \ge\ \ell_i
+\]
+for small $q$, since $\mu_i-\ell_i=\delta>0$. This proves the
+lower bound in both cases. At equilibrium we conclude that
+$H_P(w)=B_P(w)\ge B_P(\ell)\ge\ell$.
+\end{proof}
+
+\subsection{The boundary of the waiting region}
+
+For equilibria on $J_k$ with $w\in K$, Lemmas~\ref{lem:prefix}
+and~\ref{lem:inv} give, for large $k$,
+\[
+ F(H_P(w))-F(w)\ge \sigma a(P)-
+      \sup_K|F_{t_k}-F|-\sup_K|F_{t_{k+1}}-F| .
+\]
+The last two terms tend to zero uniformly in $w$ and $P$. They
+may still exceed $\sigma a(P)$ for equilibria in which the players
+almost always pass.
+
+Consider $w\in K$ with $w\ge0$ and $w_i=0$. Against opponents who pass,
+player $i$ is indifferent between passing and any date at which
+she earns zero by stopping alone. If she chooses such a date with
+probability $p$ and passes otherwise, the payoff moves from $w$
+to $w+p(z-w)$ for some $z\in\Z_i$. This move may induce an opponent
+to stop. We need strict increase along the segment even when the
+new profile fails to be an equilibrium.
+
+We smooth the functions by averaging over small upward translations
+of $w$. The translations give all players a strict incentive to pass
+against opponents who pass. We will preserve the increase at equilibria
+and obtain a positive directional derivative along each of the
+segments just described.
+
+Choose $0<b<1$ with $3Lb<\sigma/2$. Let $\psi$ be a smooth
+probability density compactly supported in $(b/2,b)^n$ and set
+\[
+  f_u(w)=\int F_u(w+z)\psi(z)\,\mathrm{d}z,\qquad
+  f(w)=\int F(w+z)\psi(z)\,\mathrm{d}z .
+\]
+These functions are smooth and $f_{t_k}\to f$ uniformly on compact
+sets. Write $\eta=\sigma/2$. For a block $P$ on $J_k$ put
+$a=a(P)$, $s=1-a$, and $y=H_P(w)$. Suppose $w,y\in K$ and
+$\rho_{w+d}(P)\le ab$ for every $d$ in the support of $\psi$.
+For large $k$ we have $\ell\ge\mu_{t_k}-\gamma\one$, since
+$\delta<\gamma/2$. Thus $H_P(w+d)=y+sd$ satisfies the bounds
+in Lemma~\ref{lem:prefix}. As $\norm{d-sd}\le ab$,
+\begin{align*}
+ F_{t_k}(y+d)-F_{t_{k+1}}(w+d)
+ &\ge F_{t_k}(y+sd)-F_{t_{k+1}}(w+d)-2Lab\\
+ &\ge (\sigma-3Lb)a .
+\end{align*}
+Averaging over the translations gives
+\begin{equation}\label{eq:smooth}
+           f_{t_k}(y)-f_{t_{k+1}}(w)\ge\eta a .
+\end{equation}
+
+In particular, \eqref{eq:smooth} holds for every equilibrium $P$ at
+$w\in K$ for large $k$. Indeed, $y\in K$ by Lemma~\ref{lem:inv}.
+Translation by $d$ raises the prescribed payoff to player $i$ by
+$sd_i$ and her best payoff by at most $\beta_i(P)d_i$. Her regret
+at $w+d$ is therefore at most $(\beta_i(P)-s)d_i\le ab$.
+
+\begin{lemma}\label{lem:wall}
+Let $w\in K$, $w\ge0$, $w_i=0$, and $z\in\Z_i$. For all sufficiently
+small $p>0$ the point $w_p=w+p(z-w)$ belongs to $E$ and
+\begin{equation}\label{eq:wall}
+  f(w_p)-f(w)\ge\eta p,\qquad
+  \nabla f(w)\cdot(z-w)\ge\eta .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+The $i$th coordinate stays zero. If $w_j=\ell_j$ then $\ell_j>0$
+and $j\ne i$, so $z_j\ge\mu_j>\ell_j$ by \eqref{eq:solo}.
+The upper bounds follow by convexity. Thus $w_p\in E$ for small $p$.
+
+In every $J_k$ choose a date realizing $z$ and let $i$ stop there
+with probability $p$ and pass otherwise. Everyone else passes.
+Fix $d$ in the support of $\psi$. At $w+d$, if $p=0$, passing
+beats every finite date by at least $b/2$ for every player.
+Raising $i$'s stopping probability from zero to $p$ changes the
+payoff to any pure action of any opponent by at most $Dp$.
+Hence for $2Dp<b/2$ passing remains optimal for the opponents,
+uniformly in $k$. Player $i$ incurs regret exactly $pd_i\le pb$.
+At $w$ the prescribed payoff is $w_p$ and $a=p$. Thus
+\eqref{eq:smooth} gives
+\[
+                f_{t_k}(w_p)-f_{t_{k+1}}(w)\ge\eta p .
+\]
+Let $k\to\infty$ at fixed $p$ to obtain the first inequality in
+\eqref{eq:wall}. Divide by $p$ and let $p\downarrow0$ for the second.
+\end{proof}
+
+\subsection{Equilibria with small probability of stopping}
+
+For a block $P$ with $a(P)>0$, let $z$ be the expected payoff
+conditional on absorption. Then
+\[
+                  H_P(w)-w=a(P)(z-w).
+\]
+When $a(P)$ tends to zero, the increase in $f$ per unit of absorption
+is therefore determined by its derivative in the direction $z-w$.
+For equilibria on $J_k$ with $w\in K$, we show that every limiting
+direction is a convex combination of those in Lemma~\ref{lem:wall}.
+
+\begin{lemma}\label{lem:strict}
+For all sufficiently large $k$, every $w\in K$ and every Nash
+equilibrium $P$ of the game on $J_k$ with continuation $w$ satisfy
+\begin{equation}\label{eq:strict}
+          f(H_P(w))-f(w)\ \ge\ (\eta/2)a(P).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Suppose \eqref{eq:strict} fails for equilibria $P_k$ at $w_k\in K$
+along a subsequence. Write $a_k=a(P_k)$ and $y_k=H_{P_k}(w_k)$.
+Then $a_k>0$, since otherwise $y_k=w_k$. By \eqref{eq:smooth},
+\[
+ f(y_k)-f(w_k)\ \ge\ \eta a_k-
+ \sup_K|f_{t_k}-f|-\sup_K|f_{t_{k+1}}-f| .
+\]
+Since the left side is less than $(\eta/2)a_k$, we have $a_k\to0$.
+Take a further subsequence such that
+\[
+    w_k\longrightarrow w,\qquad
+    z_k=\E_{P_k}[\text{payoff}\mid\text{some player stops in }J_k]
+             \longrightarrow z.
+\]
+We claim that
+\begin{equation}\label{eq:cone}
+     w\ge0,\qquad z\in\operatorname{conv}
+                    \biggl(\bigcup_{i:w_i=0}\Z_i\biggr).
+\end{equation}
+
+Since $a_k<1$ eventually, every player passes with positive probability.
+Passing is therefore a best response. Its payoff differs from $w_{k,i}$
+by at most $Da_k$, since the probability that any opponent draws a
+finite date is at most $a_k$. Likewise the payoff to any pure date $t$
+differs from $r_{\{i\},t}^i$ by at most $Da_k$. Comparing with a date
+attaining the solo maximum yields $w_{k,i}\ge-2Da_k$. For every date
+$t$ in the support of player $i$'s law, indifference also gives
+\[
+                 |w_{k,i}-r_{\{i\},t}^i|\le 2Da_k .
+\]
+Since $w_i\ge0$ and the possible values of $r_{\{i\},t}^i$ form a
+finite subset of $(-\infty,0]$, eventually every pair $(i,t)$ used
+with positive probability satisfies $w_i=0$ and $r_{\{i\},t}\in\Z_i$.
+
+Each player chooses a date in $J_k$ with probability at most $a_k$.
+Independence gives
+\[
+ \Prob_{P_k}\bigl(\text{at least two players choose dates in }J_k
+                 \mid \text{absorption}\bigr)
+       \le \frac{\binom n2 a_k^2}{a_k}\longrightarrow0 .
+\]
+If exactly one player chooses a date, the payoff belongs to the
+union in \eqref{eq:cone}. The payoffs are bounded and the convex
+hull of that union is compact, which proves \eqref{eq:cone}.
+
+Now $y_k=w_k+a_k(z_k-w_k)$. The fundamental theorem of calculus
+and Lemma~\ref{lem:wall} give
+\[
+ \frac{f(y_k)-f(w_k)}{a_k}
+ =\int_0^1\nabla f\bigl(w_k+r a_k(z_k-w_k)\bigr)
+                 \cdot(z_k-w_k)\,\mathrm dr
+ \ \longrightarrow\ \nabla f(w)\cdot(z-w)\ \ge\ \eta .
+\]
+The last inequality follows by linearity in $z-w$. This contradicts
+our choice of $P_k$ and $w_k$.
+\end{proof}
+
+\section{Counting equilibria by component}\label{sec:degree}
+
+Fix an interval $J=J_k$ for which Lemmas~\ref{lem:inv}
+and~\ref{lem:strict} hold. At a maximizer of $f$ on $K$, every
+equilibrium on $J$ must have zero probability of absorption.
+Thus everyone passes. To follow the equilibria as we lower the
+level of $f$, we adapt the component argument of \cite{quitting}.
+We will show that in any component meeting $E$, the equilibria
+whose payoffs return to that component have nonpositive total degree.
+When the component fills $K$, this contradicts the total degree of one.
+
+\subsection{Superlevel sets}\label{sec:levels}
+
+To lower the level one vertex at a time, we approximate $f$ on $K$
+by a continuous function $g$ that is affine on each simplex of a
+finite triangulation. We choose distinct vertex values, avoid
+vertices with a zero coordinate, and preserve the two inequalities
+\begin{align}
+  g(H_P(w))-g(w)&\ge(\eta/4)a(P)
+      &&\text{for Nash equilibria at }w\in K,\label{eq:pl}\\
+  g(w_p)-g(w)&\ge(\eta/4)p
+      &&\text{for $w_p$ as in Lemma~\ref{lem:wall} and small $p>0$.}\label{eq:plwall}
+\end{align}
+The displacements satisfy $\norm{H_P(w)-w}\le Da(P)$ and
+$\norm{w_p-w}\le Dp$. Thus by \eqref{eq:strict} and \eqref{eq:wall}
+it suffices that $g-f$ have Lipschitz constant less than $\eta/(4D)$.
+
+Divide each coordinate interval into $m$ equal parts. If the
+relative position of zero in an interval is rational with reduced
+denominator $q$, we must avoid multiples of $q$. Since no endpoint
+is zero, each such $q$ is at least two, so any sufficiently large
+prime $m$ works. Triangulate each small box by ordering the fractional
+coordinates within it. These triangulations agree on shared faces.
+
+Interpolate $f$ from the vertices. Each full-dimensional simplex
+has a chain of successive edges parallel to the $n$ distinct
+coordinate directions. Each partial derivative of the interpolant
+is therefore a difference quotient of $f$ along one of these edges.
+By uniform continuity of $\nabla f$ we can make the gradient error
+in the $\ell^1$ norm less than $\eta/(8D)$ on every simplex. With
+the triangulation fixed, perturb the vertex values to make them
+distinct while keeping the error below $\eta/(4D)$. Integration
+along segments gives the required Lipschitz bound.
+
+Let $X$ be either $\{w\in K:g(w)>c\}$ or $\{w\in K:g(w)\ge c\}$.
+Its components correspond to those of the graph on the vertices
+in $X$ joined by the triangulation edges between them. Indeed, for
+a point of $X$ in a simplex, set the barycentric weights of the
+excluded vertices to zero and renormalize. By affinity the retained
+weight is positive and the segment to the resulting point stays in
+$X$. This construction agrees on common faces and gives a deformation
+retraction onto the subcomplex spanned by the retained vertices.
+In particular, $X$ has finitely many components, each both open and
+closed relative to $X$.
+
+Call a component \emph{marked} if it meets $E$. As the level falls,
+a component may grow inside a simplex before it acquires a new
+vertex. Inequality~\eqref{eq:plwall} allows us to decide from the
+vertices alone whether it has reached $E$.
+
+\begin{lemma}\label{lem:mark}
+A component $C$ of $X$ is marked if and only if it contains a
+vertex with a negative coordinate.
+\end{lemma}
+
+\begin{proof}
+Suppose $C$ is marked. Maximize $g$ on $\overline C\cap E$ and let
+$w$ be a maximizer. Since $g(w)$ is at least the value at a point
+of $C\cap E$, we have $w\in X$, even for a strict superlevel set.
+Relative closedness of $C$ in $X$ gives $w\in C$.
+
+If $\min_i w_i=0$, choose $i$ with $w_i=0$ and $z\in\Z_i$.
+By Lemma~\ref{lem:wall} and \eqref{eq:plwall}, a short segment
+from $w$ towards $z$ lies in $E$ and every point on it other than
+$w$ has strictly higher value. The segment belongs to $X$, hence
+to $C$, contradicting maximality. Thus $\min_i w_i<0$. If $w$ lies
+in the relative interior of a positive-dimensional simplex, a short
+move towards its highest vertex increases $g$ while preserving a
+negative coordinate. This gives the same contradiction. Hence $w$
+is a vertex. The converse follows from the definition of $E$.
+\end{proof}
+
+\subsection{Equilibria returning to a component}\label{sec:local}
+
+Represent a profile on $J$ by the unconditional probabilities
+$p_{it}$ with which player $i$ chooses date $t$. The profile space is
+\[
+  \mathcal P=\prod_{i\in I}
+        \{p_i\in\R_+^{J}\colon\textstyle\sum_{t\in J}p_{it}\le1\}.
+\]
+The remaining mass is assigned to passing. Write $H_p$ for the
+payoff map. Let $\Delta_{it}(w,p)$ be the payoff difference to $i$
+between choosing $t$ and passing against $p_{-i}$. With $\Pi$ the
+Euclidean projection onto $\mathcal P$ and $N=n|J|$, define on $\R^N$
+\[
+   D_w(q)=q-\Pi\bigl(\Pi q+\Delta(w,\Pi q)\bigr).
+\]
+Every zero of $D_w$ belongs to $\mathcal P$. By the characterization
+of Euclidean projection, for $p\in\mathcal P$ we have
+\[
+ D_w(p)=0\quad\Longleftrightarrow\quad
+ \Delta(w,p)\cdot(r-p)\le0\quad\text{for every }r\in\mathcal P .
+\]
+The contribution $\Delta_i(w,p)\cdot(r_i-p_i)$ is precisely the
+gain to player $i$ from switching to $r_i$, including the change in
+her passing probability. Varying one player's law at a time shows
+that the zeros of $D_w$ are exactly the Nash equilibria at $w$.
+
+We use normalization, additivity, excision and homotopy invariance
+of Brouwer degree \cite[Theorems~3.9 and~3.10]{degree}.
+For $U=(-1,2)^N$,
+\begin{equation}\label{eq:total}
+                         \deg(D_w,U,0)=1.
+\end{equation}
+Indeed, for $0\le\lambda\le1$ every zero of
+$q\mapsto q-\lambda\Pi(\Pi q+\Delta(w,\Pi q))$ belongs to
+$\mathcal P\subset U$, and at $\lambda=0$ the map is the identity.
+
+For an isolated compact group of equilibria, compute the degree of
+$D_w$ on any open neighborhood of the group whose closure lies in
+$U$ and contains no other equilibria. Excision makes the choice
+immaterial. The empty group has degree zero.
+
+Let $C$ be a component of a strict or weak superlevel set $X$.
+For $w\in C$ consider the equilibria that return to $C$,
+\[
+          \{p\in\mathcal P:D_w(p)=0,\ H_p(w)\in C\}.
+\]
+
+\begin{lemma}\label{lem:local}
+This group is isolated and compact, and its degree is independent
+of the choice of $w\in C$.
+\end{lemma}
+
+\begin{proof}
+For any equilibrium $p$ at $w$, Lemma~\ref{lem:inv} and
+\eqref{eq:pl} give $H_p(w)\in X$. Since $C$ is open and closed
+relative to $X$, the group and its complement in the zero set
+are disjoint compact sets.
+
+Choose open neighborhoods of the two sets with disjoint closures
+in $U$. For $w'\in C$ sufficiently close to $w$, each group stays
+in its respective neighborhood. Indeed, if $w_j\to w$ in $C$ and
+$D_{w_j}(p_j)=0$, a subsequence converges to a zero $p$ of $D_w$.
+Along it, $H_{p_j}(w_j)\to H_p(w)$ in $X$, so membership in $C$
+eventually agrees with that of the limit.
+
+As $w'\to w$, the maps $D_{w'}$ converge uniformly to $D_w$ on
+$\overline U$. The straight-line homotopy between them therefore
+avoids zero on the boundary of the first neighborhood for all
+sufficiently close $w'$. The degree is locally constant, hence
+constant on $C$.
+\end{proof}
+
+Denote this degree by $\iota_X(C)$.
+
+\subsection{How the degree changes at a merger}
+
+Fix a vertex $v$ and set $c=g(v)$. Put
+$X=\{g>c\}$ and $Y=\{g\ge c\}$. Call a component of $X$ incident to
+$v$ if it contains a vertex adjacent to $v$. Let $\mathcal I$ be
+the set of distinct incident components and $d=|\mathcal I|$.
+By the graph description, the component $C_*$ of $Y$ containing $v$
+satisfies
+\[
+          C_*\cap X=\bigcup_{C\in\mathcal I}C .
+\]
+If $d=0$, then $C_*=\{v\}$.
+
+Every other component $C'$ of $Y$ meets $X$ in a single component
+$C$. For $w\in C$, all equilibrium payoffs belong to $X$, so the
+equilibria returning to $C'$ are exactly those returning to $C$.
+Hence $\iota_Y(C')=\iota_X(C)$. The two components have the same
+vertices and thus the same mark by Lemma~\ref{lem:mark}. The same
+argument applies between consecutive vertex levels.
+
+\begin{lemma}[Merger formula]\label{lem:merger}
+Let $\lambda=1$ if all coordinates of $v$ are positive and $\lambda=0$
+otherwise. Then
+\begin{equation}\label{eq:merger}
+   \iota_Y(C_*)=\sum_{C\in\mathcal I}\iota_X(C)+\lambda(1-d).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+At the profile $p=0$ everyone passes, so the gain from choosing date
+$t$ is $\Delta_{it}(w,0)=r_{\{i\},t}^i-w_i$. If some $v_i<0$, a
+date attaining $i$'s solo maximum makes passing suboptimal. Hence
+$D_v(0)\ne0$. If all $v_i>0$, all the differences are strictly
+negative at $v$. For $w$ near $v$ and $q$ near zero the outer
+projection in $D_w$ then gives zero, so $D_w(q)=q$. In this case
+$p=0$ has local degree one and payoff $w$. In either case a fixed
+ball around zero contains no nonzero equilibrium for $w$ near $v$.
+
+Every nonzero equilibrium at $v$ has payoff in $X$ by \eqref{eq:pl}.
+This remains true for all $w\in K$ sufficiently close to $v$.
+Otherwise we could take $w_j\to v$ and nonzero equilibria $p_j$
+at $w_j$ with $g(H_{p_j}(w_j))\le c$. A subsequence would converge
+to an equilibrium at $v$ outside the fixed ball, contradicting
+\eqref{eq:pl}.
+
+For each $C\in\mathcal I$, let $b_C$ be the degree at $v$ of the
+nonzero equilibria with payoff in $C$. The proof of
+Lemma~\ref{lem:local}, applied outside the fixed ball, shows that
+this degree persists for $w$ near $v$.
+Each incident component contains points arbitrarily close to $v$
+along an edge. Evaluate its degree at such a point and the new degree
+at $v$. By additivity,
+\[
+     \iota_X(C)=b_C+\lambda,\qquad
+     \iota_Y(C_*)=\sum_{C\in\mathcal I}b_C+\lambda .
+\]
+The all-pass equilibrium contributes $\lambda$ once after the merger
+and $d$ times before it. This gives \eqref{eq:merger}, also for $d=0$.
+\end{proof}
+
+\subsection{The degree of a marked component}
+
+\begin{lemma}\label{lem:invariant}
+For every strict or weak superlevel set $X$ and every component
+$C$ of $X$,
+\[
+   \begin{cases}
+     \iota_X(C)=1 & \text{if } C\text{ is unmarked},\\
+     \iota_X(C)\le0 & \text{if } C\text{ is marked}.
+   \end{cases}
+\]
+\end{lemma}
+
+\begin{proof}
+Lower the level from above the largest vertex value. The assertion
+is initially vacuous. At each vertex only $C_*$ needs to be checked.
+
+If $v$ has a negative coordinate, every incident component contains
+points with a negative coordinate along an edge near $v$. Hence each
+is marked, as is $C_*$. By \eqref{eq:merger} the new degree is the sum
+of their nonpositive degrees, with the empty sum equal to zero.
+
+If $v$ is strictly positive, let $m$ of the $d$ incident components
+be marked. By Lemma~\ref{lem:mark}, $C_*$ is marked exactly when $m>0$.
+By induction and \eqref{eq:merger},
+\[
+  \iota_Y(C_*)=\sum_{C\in\mathcal I}\iota_X(C)+1-d
+          \le (d-m)+1-d=1-m .
+\]
+For $m=0$ every summand is one, so equality holds and the new degree
+is one. For $m>0$ the new degree is nonpositive.
+\end{proof}
+
+\begin{proof}[Conclusion of the proof of Proposition~\ref{prop:det}]
+At the lowest vertex value the weak superlevel set is $K$. Its only
+component is marked because $K$ meets $E$. Lemma~\ref{lem:invariant}
+therefore gives $\iota_K(K)\le0$. But every equilibrium payoff belongs
+to $K$, so $\iota_K(K)$ is the total degree, equal to one by \eqref{eq:total}.
+This contradiction proves $G=0$ under \eqref{eq:rec}. Restoring the
+prefix and letting the mesh tend to zero proves both assertions of
+the proposition.
+\end{proof}
+
+\paragraph{Acknowledgment.}
+The author used OpenAI's Codex in developing and checking the arguments
+for deterministic payoff sequences and arbitrary filtrations and in
+drafting and revising the manuscript.
+
+\begin{thebibliography}{9}
+\small
+\setlength{\itemsep}{.3em}
+
+\bibitem{degree}
+P.~Benevieri, M.~Furi, M.~P.~Pera and M.~Spadini.
+\href{https://arxiv.org/abs/2304.06463}{An introduction to topological
+degree in Euclidean spaces}. arXiv:2304.06463 (2023).
+
+\bibitem{quitting}
+D.~Moustakas.
+\emph{Approximate Nash equilibria in quitting games}.
+Manuscript, 12 December 2026.
+
+\bibitem{ss}
+E.~Shmaya and E.~Solan.
+\href{https://doi.org/10.1214/009117904000000162}{Two-player nonzero-sum
+stopping games in discrete time}.
+\emph{Annals of Probability} \textbf{32} (2004), 2733--2764.
+
+\bibitem{sst}
+R.~S.~Simon, E.~Solan and G.~Tomkowicz.
+\href{https://arxiv.org/abs/2611.07184v1}{Multiplayer stopping games
+with a conditionally atomless filtration}. arXiv:2611.07184v1 (2026).
+
+\end{thebibliography}
+\end{document}
