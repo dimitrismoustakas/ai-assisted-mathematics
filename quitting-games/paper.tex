@@ -1,0 +1,872 @@
+% Standalone source. Run pdflatex twice to resolve cross-references.
+\documentclass[11pt,a4paper]{article}
+\usepackage{cmap}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=27mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{microtype}
+\usepackage{xcolor}
+\definecolor{inkblue}{RGB}{22,63,101}
+\usepackage[colorlinks=true,allcolors=inkblue]{hyperref}
+\hypersetup{pdftitle={Approximate Nash equilibria in quitting games},
+            pdfauthor={Dimitris Moustakas},
+            pdfsubject={Independent stopping times and continuation payoffs}}
+\newtheorem{theorem}{Theorem}
+\newtheorem*{corollary}{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\T}{\mathcal T}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\norm}[1]{\lVert #1\rVert_\infty}
+\newcommand{\reg}{\operatorname{Reg}}
+\newcommand{\doi}[2]{\href{https://doi.org/#1}{#2}}
+\newcommand{\secref}[1]{Section~\ref{#1}}
+\numberwithin{equation}{section}
+\raggedbottom
+\setlength{\emergencystretch}{1em}
+\setlength{\parindent}{1.4em}
+\widowpenalty=5000
+\clubpenalty=5000
+
+\begin{document}
+
+\begin{center}
+  {\LARGE\bfseries Approximate Nash equilibria in quitting games\par}
+  \vspace{.7em}
+  {\large Dimitris Moustakas\par}
+  \vspace{.35em}
+  {\small 12 December 2026\par}
+\end{center}
+
+\begin{abstract}
+We prove that every quitting game with finitely many players admits
+an $\eps$-Nash equilibrium in independent strategies for every $\eps>0$.
+The payoffs for simultaneous quitting and for perpetual continuation
+are arbitrary. It follows that every such game has a uniform equilibrium
+payoff. If some player weakly prefers quitting alone to seeing
+another specified player quit alone, a single profile with a finite
+common deadline works for every payoff at perpetual continuation.
+The proof turns a hypothetical positive lower bound on regret into
+a function of continuation payoffs that increases strictly at every
+Nash transition with positive absorption. For each component of a
+superlevel set, we use Brouwer degree to count the one-stage equilibria
+with payoffs in the same component. We then follow the sum of these
+degrees as the level varies and components merge. The only equilibrium
+that can account for a change in this sum is the one in which all
+players continue. On the other hand, we can count the components on
+which this equilibrium is strict. The comparison of the two counts
+yields a contradiction.
+\end{abstract}
+
+\section{Introduction and result}\label{sec:intro}
+
+At each date the players simultaneously choose whether to quit or
+continue. The first nonempty set of quitters determines everyone's
+payoff. If no one ever quits, a separate payoff vector applies.
+Can the players choose their quitting dates independently so that
+no player can gain more than $\eps$ by changing her date?
+Solan posed the question for more than three players as
+Problem~251* in \cite{problem}.
+
+If all players must quit by a given date, Nash's theorem applies to
+the resulting finite game. But a player who quits at the deadline
+may prefer to wait one more date. Whenever the earliest opponent
+quits at the deadline, waiting changes the set of quitters by
+removing the deviator from the tie. The probability of this event
+need not be small merely because the deadline is late. We will impose
+deadlines only on prescribed play and retain every unilateral deviation.
+
+\subsection{The game}
+
+Let $I=\{1,\ldots,n\}$ be a finite nonempty player set. For each
+nonempty $S\subseteq I$ there is a payoff vector $r_S\in\R^n$.
+Write $x\in\R^n$ for the payoff under perpetual continuation.
+Set $\T=\N\cup\{\infty\}$, where $\N=\{1,2,\ldots\}$. Player $i$
+privately samples a date $T_i\in\T$. If $T=\min_i T_i<\infty$,
+the payoff vector is $r_{\{i:T_i=T\}}$. If $T=\infty$, it is $x$.
+
+This representation includes all behavioral strategies in the game
+without a public randomization device. At each date there is only one
+history at which the game is still in progress. A player can sample
+in advance the first quit prescribed by her private randomization
+along this history. Conversely, a law of $T_i$ can be played by using
+its conditional quit probabilities given $T_i\ge t$ at each date $t$
+where the conditioning event has positive probability.
+
+For a product law $P=\bigotimes_{i\in I}P_i$ on $\T^I$, let $u_i^x(P)$
+be the expected payoff to $i$. Use $u_i^x(t,P_{-i})$ when $i$ chooses
+the pure date $t$. Define
+\[
+  \reg_x(P)=\max_{i\in I}
+  \left\{\sup_{t\in\T} u_i^x(t,P_{-i})-u_i^x(P)\right\}.
+\]
+The supremum covers all unilateral deviations by linearity in the
+deviating law. A profile is an $\eps$-Nash equilibrium if
+$\reg_x(P)\le\eps$. It has a \emph{common deadline} if some finite $H$
+satisfies $\Pr_P(T_i\le H)=1$ for every $i$.
+
+\begin{theorem}\label{thm:main}
+For every terminal table $(r_S)_{\varnothing\ne S\subseteq I}$,
+every $x\in\R^n$ and every $\eps>0$, there exists a product law $P$
+with $\reg_x(P)\le\eps$.
+If there are distinct players $j,k$ with
+\begin{equation}\label{eq:comparison}
+                r_{\{j\}}^j\ge r_{\{k\}}^j ,
+\end{equation}
+then for every $\eps>0$ there is a product law $P$ with a common
+deadline such that $\reg_x(P)\le\eps$ simultaneously for all $x\in\R^n$.
+\end{theorem}
+
+For the uniform criterion, let the stage payoff be $x$ through the
+first quitting date and $r_S$ thereafter, where $S$ is the set of
+first quitters. If nobody quits, every stage pays $x$. Write
+$\gamma_N(P)$ for the expected average payoff over the first $N$ stages.
+
+\begin{corollary}[Uniform equilibrium]
+Every quitting game has a uniform equilibrium payoff $v\in\R^n$.
+That is, for each $\eps>0$ there are a product law $P$ and a horizon
+$N_0$ such that for every $N\ge N_0$, every player $i$ and every
+alternative date law $Q_i$,
+\[
+  \norm{\gamma_N(P)-v}\le\eps,\qquad
+  \gamma_N^i(Q_i,P_{-i})\le\gamma_N^i(P)+\eps .
+\]
+\end{corollary}
+
+\begin{proof}
+The uniformity step is due to Solan and Vieille
+\cite[Proposition~2.13]{sv}. Fix $P$. The stage-$k$ payoff is the
+terminal payoff obtained by replacing every date at least $k$ by
+$\infty$. The probability of changing any prescribed date is at most
+$a_k=\sum_j\Pr_P(k\le T_j<\infty)$, which tends to zero. Under a
+deviation, the same bound applies to the opponents, and the deviator's
+truncated law is itself admissible. If all payoffs lie in an interval
+of length $M$, truncating the prescribed dates thus costs at most
+$Ma_k$ on each side of the payoff comparison. The expected gain at
+stage $k$ is at most $\reg_x(P)+2Ma_k$ for every deviation. Averaging
+gives a bound of $\reg_x(P)+o(1)$ uniformly over deviations, and
+$\gamma_N(P)\to u^x(P)=(u_i^x(P))_{i\in I}$.
+
+By Theorem~\ref{thm:main}, choose $P_m$ with $\reg_x(P_m)\le 1/m$.
+The vectors $u^x(P_m)$ lie in the compact convex hull of $x$ and
+the terminal payoffs. Let $v$ be a subsequential limit. Choose $m$
+along this subsequence with $1/m$ and $\norm{u^x(P_m)-v}$ both below
+$\eps/2$. Then $P=P_m$ satisfies both inequalities for all sufficiently
+large $N$.
+\end{proof}
+
+\subsection{Related work and proof strategy}
+
+The three-player case follows from Solan's work on absorbing games
+\cite{solan99}. Solan and Vieille \cite{sv} studied the dynamics of
+one-stage equilibria as the continuation payoff varies and proved
+existence under restrictions on the payoff table. Simon \cite{simon}
+developed a topological approach to these dynamics. Solan and Solan
+\cite{ss} used linear complementarity to prove existence with public
+randomization and to obtain sufficient conditions for existence in
+independent strategies. Ashkenazi-Golan, Krasikov, Rainer and Solan
+\cite{akrs} described limits of equilibrium play by absorption paths
+that allow both continuous absorption and jumps.
+
+We work with the entire correspondence of one-stage equilibria. Fix a
+continuation payoff $w$ and let $p$ be a one-stage equilibrium when
+survival of the first date gives the players $w$. Denote the resulting
+payoff by $H_p(w)$. We refer to the transition from $w$ to $H_p(w)$
+as a \emph{Nash transition}. Several players may quit simultaneously.
+The case of zero absorption has to be treated separately. If every
+player weakly prefers $w$ to the payoff from quitting alone, it is an
+equilibrium for all players to continue. In this case $H_p(w)=w$.
+
+Suppose that regret under common deadlines were bounded away from
+zero. In Sections~\ref{sec:blocks} and~\ref{sec:increase} we use this
+bound to construct a function of continuation payoffs. The value of
+the function at $H_p(w)$ is strictly greater than its value at $w$
+whenever $p$ has positive absorption. Thus, at a maximizer of the
+function, the only possible one-stage equilibrium is the one in which
+all players continue. Starting at the maximum level, we lower the level
+and examine what happens to the connected components of the superlevel
+sets.
+
+Fix one such component and take any continuation payoff in it. We
+count, using Brouwer degree, those one-stage equilibria whose payoffs
+lie in this component. The choice of continuation payoff within the
+component does not affect the degree. Now suppose that $d$ components
+merge into one. For equilibria with positive absorption, we simply add
+the contributions from the $d$ components. If at the merger each player
+strictly prefers to continue when the other players continue, there is
+a correction to make: the equilibrium in which everyone continues
+enters the count $d$ times before the merger but only once after it.
+In this way we obtain a bound on the sum of the degrees. Once the
+superlevel set is the entire box of continuation payoffs, this bound
+is violated.
+
+\section{Finite blocks and common deadlines}\label{sec:blocks}
+
+A single player can choose the better of quitting and waiting forever.
+Assume henceforth that $n\ge2$. Subtract $r_{\{i\}}^i$ from every
+payoff to player $i$, including $x_i$, and keep the same notation
+for the centered payoffs. Regrets are unchanged. Write
+$R_{\cdot i}=r_{\{i\}}$, so $R_{ii}=0$. Vector inequalities are
+coordinatewise, and $\norm{\cdot}$ denotes the sup norm.
+
+For a profile with a common deadline, every unilateral deviator faces
+an opponent who quits by that deadline. Hence both prescribed and
+deviating payoffs are independent of $x$. Define
+\begin{align}
+ G&=\inf_{P\text{ with a common deadline}}\reg_x(P),\label{eq:G}\\
+ \mu_i&=\inf_{P_{-i}\text{ with a common deadline}}
+           \ \sup_{t\in\T} u_i^x(t,P_{-i}).\label{eq:mu}
+\end{align}
+The opponents in \eqref{eq:mu} use independent date laws. Each row
+has its own infimum. We need no joint profile attaining these values.
+
+For $i\ne k$,
+\begin{equation}\label{eq:solo}
+                 \mu_i\le\max\{0,R_{ik}\}.
+\end{equation}
+Indeed, let $k$ choose uniformly among the first $m$ dates and let all
+remaining opponents of $i$ choose $m+1$. Against every pure date of $i$,
+the probability of tying with $k$ is at most $1/m$. Otherwise $i$
+receives either zero or $R_{ik}$. Let $m$ tend to infinity.
+
+\begin{proposition}\label{prop:deadline}
+If $\min_i\mu_i\le0$, then $G=0$.
+\end{proposition}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main} given Proposition~\ref{prop:deadline}]
+Condition~\eqref{eq:comparison} gives $R_{jk}\le0$, so
+\eqref{eq:solo} implies $\mu_j\le0$. Whenever $\min_i\mu_i\le0$,
+the proposition gives the desired profiles for all $x$.
+
+Suppose that every $\mu_i>0$. By \eqref{eq:solo}, every off-diagonal
+entry of $R$ is positive. If $x\ge0$, waiting forever is an equilibrium.
+Otherwise choose $j$ with $x_j<0$. Let $j$ choose uniformly among
+the first $m$ dates and let everyone else wait forever. Player $j$
+best responds. A different player $i$ receives $R_{ij}>0$ and can
+improve only on a tie with $j$. Her gain from any deviation is at most
+$\max\{0,r_{\{i,j\}}^i-R_{ij}\}/m$. Taking $m$ large proves the claim.
+\end{proof}
+
+\subsection{Payoff maps}
+
+A block $P$ of length $m$ consists of independent laws on
+$\{1,\ldots,m\}\cup\{\mathrm{pass}\}$. A player who passes never
+quits within the block. The payoff on survival of the block is
+$w\in\R^n$. Write $\tau_i$ for the probability that player $i$ passes,
+and put
+\[
+ s(P)=\prod_i\tau_i,\qquad
+ a(P)=1-s(P),\qquad \beta_i(P)=\prod_{j\ne i}\tau_j .
+\]
+Thus $a(P)$ is the probability of absorption and $\beta_i(P)$ is the
+probability of survival if $i$ passes for sure.
+
+Write $H_P(w)$ for the prescribed payoff vector and $B_P(w)_i$ for
+the highest payoff player $i$ can obtain by choosing a date in the
+block or passing. For a nonempty block,
+\begin{equation}\label{eq:affine}
+ H_P(w)=h_P+s(P)w,\qquad
+ B_P(w)_i=\max\{k_i(P),\,b_i(P)+\beta_i(P)w_i\}.
+\end{equation}
+Here $h_P$ is the unconditional contribution from absorption,
+$k_i(P)$ is the highest payoff from a finite date in the block,
+and $b_i(P)$ is the unconditional contribution from opponents'
+quits when $i$ passes. All these coefficients are independent of $w$.
+For the empty block both maps are the identity and $s(P)=1$.
+Both maps are monotone and $1$-Lipschitz. In particular the block
+regret
+\[
+                      \rho_w(P)=\norm{B_P(w)-H_P(w)}
+\]
+is $2$-Lipschitz in $w$, uniformly over all finite blocks.
+
+Let $PQ$ denote the block obtained by playing $P$ before $Q$, with
+fresh independent draws. Each player can sample both dates at the
+outset, using the second draw only after a pass. If a deviator passes
+through $P$, the opponents' draws in $Q$ are independent of survival
+through $P$. Consequently
+\[
+ H_{PQ}=H_P\circ H_Q,\qquad B_{PQ}=B_P\circ B_Q,\qquad
+ s(PQ)=s(P)s(Q).
+\]
+In the second identity only coordinate $i$ of the continuation vector
+is used in computing player $i$'s best payoff. The triangle inequality
+and the Lipschitz bound for $B_P$ give
+\begin{equation}\label{eq:compose}
+               \rho_w(PQ)\le \rho_{H_Q(w)}(P)+\rho_w(Q).
+\end{equation}
+
+\subsection{Replacing a continuation by bounded dates}
+
+For $\delta\ge0$, let $U_i=1+\max_{S\ne\varnothing} r_S^i$ and set
+\[
+ K=\prod_i[\mu_i-\delta,U_i],\qquad
+ K^+=\prod_i[\mu_i-\delta,U_i+1].
+\]
+The extra unit in $K^+$ allows small positive translations. Choose
+$D>0$ so that $\norm{z-z'}\le D$ whenever $z,z'$ are terminal payoff
+vectors or points of $K^+$. In particular $G\le D$.
+
+\begin{lemma}\label{lem:tail}
+For every finite block $P$ and $z\in K^+$,
+\begin{equation}\label{eq:tail}
+                G\le \rho_z(P)+\delta+2D\sqrt{s(P)}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Abbreviate $s=s(P)$ and $\beta_i=\beta_i(P)$. Choose $h$ with
+$\beta_h=\max_i\beta_i$. For every $i\ne h$, independence gives
+\[
+       \beta_i^2\le\beta_i\beta_h
+              =s\prod_{j\notin\{i,h\}}\tau_j\le s .
+\]
+Thus at most one player can make survival substantially more likely
+by deviating to a pass.
+
+Fix $\xi>0$. After $P$, append independent opponents' dates with
+a common deadline that hold the best payoff of $h$ to at most
+$\mu_h+\xi$. Give $h$ any bounded date in this continuation. Call
+the resulting tail $Q$. The concatenation has a common deadline.
+For each player its best payoff allows every date in $\T$, since
+passing through $Q$ already covers waiting beyond its deadline.
+
+The prescribed payoff changes from $H_P(z)$ by at most $Ds$ in
+each coordinate. The best payoff to $h$ rises from $B_P(z)_h$ by
+at most $\beta_h(\delta+\xi)$, since $z_h\ge\mu_h-\delta$.
+By \eqref{eq:affine}, every other best payoff rises by at most
+$D\beta_i\le D\sqrt{s}$. Hence
+\[
+       G\le\reg_x(PQ)\le \rho_z(P)+Ds+\delta+\xi+D\sqrt{s}.
+\]
+Let $\xi$ decrease to zero and use $s\le\sqrt{s}$.
+\end{proof}
+
+\section{An increasing function of continuation payoffs}\label{sec:increase}
+
+We now prove Proposition~\ref{prop:deadline} by contradiction.
+Suppose
+\begin{equation}\label{eq:contradiction}
+                  \min_i\mu_i\le0,\qquad G>0.
+\end{equation}
+Fix $\delta\in(0,G/8)$ different from every $\mu_i$ and take $K,K^+,D$
+as above. The set
+\[
+                E=\{w\in K:\min_i w_i\le0\}
+\]
+is closed and nonempty. The choice of $\delta$ ensures that no endpoint
+of a coordinate interval of $K$ equals zero.
+
+A one-date block is specified by a vector $p\in[0,1]^n$ of independent
+quit probabilities. Write $\mathcal N(w)$ for the set of one-stage
+Nash equilibria with continuation $w$. Thus $p\in\mathcal N(w)$ if
+and only if $H_p(w)=B_p(w)$. The profile $p=0$, in which all
+players continue, is a Nash equilibrium exactly when $w\ge0$.
+
+For every $p$, one has $B_p(\mu)\ge\mu$. To see this, fix $i$ and
+append opponents' laws as in \eqref{eq:mu} with best payoff at most
+$\mu_i+\xi$. Against the combined opponents, player $i$'s best payoff
+is at least $\mu_i$ by definition and at most $B_p(\mu)_i+\xi$ by
+\eqref{eq:affine}. Let $\xi\downarrow0$. It follows that
+\begin{equation}\label{eq:invariant}
+ w\in K,\quad p\in\mathcal N(w)\quad\Longrightarrow\quad H_p(w)\in K.
+\end{equation}
+Indeed, writing $\one$ for the vector of ones, we have
+\[
+ H_p(w)=B_p(w)\ge B_p(\mu-\delta\one)
+        \ge B_p(\mu)-\delta\one\ge\mu-\delta\one .
+\]
+The upper bound follows because $H_p(w)$ is a convex combination
+of $w$ and terminal payoffs.
+
+\subsection{The value of a finite prefix}
+
+Let $L=8/G$ and $\sigma=(G/(4D))^2$. Define on $\R^n$
+\begin{equation}\label{eq:value}
+           F(w)=\inf_P\{L\rho_w(P)-a(P)\},
+\end{equation}
+where the infimum includes all finite blocks of all lengths and
+the empty block. The function takes values in $[-1,0]$ and is
+$2L$-Lipschitz. Its sign reflects the order of play. A continuation
+at which a long prefix can absorb with little regret has a low
+value of $F$.
+
+\begin{lemma}\label{lem:prefix}
+For every one-date block $p$ and every $w$ with $H_p(w)\in K^+$,
+\begin{equation}\label{eq:prefix}
+                F(H_p(w))-F(w)\ge\sigma a(p)-L\rho_w(p).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Put $z=H_p(w)$. For $0<\xi<1$ take a finite block $P$ with
+$L\rho_z(P)-a(P)\le F(z)+\xi$. Since $F(z)\le0$, it follows that
+$\rho_z(P)\le 2/L=G/4$. By Lemma~\ref{lem:tail},
+\[
+          2D\sqrt{s(P)}\ge G-G/4-\delta>G/2,
+          \qquad s(P)\ge\sigma.
+\]
+Use the concatenation $Pp$ in \eqref{eq:value}. Appending $p$
+increases absorption by $s(P)a(p)$. By \eqref{eq:compose},
+\begin{align*}
+ F(w)&\le L\rho_w(Pp)-a(Pp)\\
+     &\le L\rho_z(P)-a(P)+L\rho_w(p)-s(P)a(p)\\
+     &\le F(z)+\xi+L\rho_w(p)-\sigma a(p).
+\end{align*}
+Let $\xi\downarrow0$.
+\end{proof}
+
+\subsection{Strict increase at the boundary of the waiting region}
+
+At $w\ge0$ with $w_i=0$, player $i$ is indifferent between the two
+actions if all others continue. Giving $i$ a small quit probability
+may induce a different player to quit. We will need strict increase
+along this move even when it fails to be a Nash transition.
+
+\begin{lemma}\label{lem:smooth}
+There exist a smooth function $f_0:\R^n\to\R$ and $\eta>0$ with
+the following properties.
+\begin{enumerate}
+\item For $w\in K$ and $p\in\mathcal N(w)$,
+\begin{equation}\label{eq:nash}
+             f_0(H_p(w))-f_0(w)\ge\eta a(p).
+\end{equation}
+\item For $w\in K$ with $w\ge0$ and $w_i=0$, all sufficiently
+small $t>0$ satisfy
+\begin{equation}\label{eq:wall}
+       w_t=(1-t)w+tR_{\cdot i}\in E,\qquad
+       f_0(w_t)-f_0(w)\ge\eta t .
+\end{equation}
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Choose $0<b<1$ so that $3Lb<\sigma/2$. Let $\psi$ be a nonnegative
+smooth function with compact support in $(b/2,b)^n$ and integral one.
+Put
+\[
+               f_0(w)=\int_{\R^n} F(w+z)\psi(z)\,\mathrm{d}z .
+\]
+This is smooth by convolution. All estimates below hold for each
+$d$ in the support of $\psi$.
+
+Take a stage $p$ at $w$, write $s=s(p)$, $a=1-s$ and $v=H_p(w)$.
+If $v\in K$ and $\rho_{w+d}(p)\le ab$, then $H_p(w+d)=v+sd\in K^+$
+and Lemma~\ref{lem:prefix} gives
+\begin{align}
+ F(v+d)-F(w+d)
+ &\ge F(v+sd)-F(w+d)-2Lab \notag\\
+ &\ge (\sigma-3Lb)a . \label{eq:translated}
+\end{align}
+For $p\in\mathcal N(w)$ and $w\in K$, the first condition follows
+from \eqref{eq:invariant}. Under translation by $d$, the prescribed
+payoff to $i$ rises by $sd_i$ and the best payoff rises by at most
+$\beta_i(p)d_i$. Their difference is at most
+$(\beta_i(p)-s)d_i\le ab$. Integrating \eqref{eq:translated} proves
+\eqref{eq:nash} with $\eta=\sigma/2$.
+
+For the second assertion let only $i$ quit with probability $t$.
+Then $a=t$, $v=w_t$, and $(w_t)_i=0$ since $R_{ii}=0$.
+If $w_j=\mu_j-\delta$ for $j\ne i$, then $\mu_j\ge\delta>0$
+and \eqref{eq:solo} implies $R_{ji}\ge\mu_j$. Thus no lower bound
+of $K$ that binds at $w$ is violated by the move. The upper bounds
+hold by convexity, so $w_t\in E$ for all sufficiently small $t>0$.
+
+At the translated continuation $w+d$ and $t=0$, the advantage of
+continuing over quitting is at least $b/2$ for every player. By
+continuity and compactness of the support of $\psi$, continuing
+remains strictly optimal for all players for small $t$, uniformly
+in $d$. Only player $i$ incurs a loss, exactly $td_i$, since all
+opponents of $i$ continue. We again have $\rho_{w+d}(p)\le ab$.
+Integrating \eqref{eq:translated} proves \eqref{eq:wall}.
+\end{proof}
+
+\section{Components of superlevel sets}\label{sec:components}
+
+We will lower the level of the function one vertex at a time.
+The approximation used to do this must preserve strict increase
+even at arbitrarily small probabilities of absorption.
+
+\begin{lemma}\label{lem:pl}
+There is a finite triangulation of $K$ and a continuous function
+$f:K\to\R$, affine on each simplex, such that
+\begin{enumerate}
+\item the vertex values of $f$ are distinct and no vertex has
+a zero coordinate,
+\item \eqref{eq:nash} and \eqref{eq:wall} hold with $f$ in place
+of $f_0$ and $\eta/2$ in place of $\eta$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+The displacement of a Nash transition is at most $D a(p)$ in sup
+norm. Indeed, conditional on absorption the payoff is a mixture
+of terminal payoffs, and otherwise it is $w$. The displacement
+in \eqref{eq:wall} is at most $Dt$. It therefore suffices to achieve
+\begin{equation}\label{eq:lipschitz}
+        |(f-f_0)(u)-(f-f_0)(w)|
+              <\frac{\eta}{2D}\norm{u-w}\qquad(u\ne w\text{ in }K).
+\end{equation}
+
+Divide each coordinate interval into $m$ equal parts. There are
+arbitrarily large $m$ for which no grid coordinate is zero. Indeed,
+if the relative position of zero in an interval is rational with
+reduced denominator $q$, we must avoid multiples of $q$. Each such
+$q$ is at least two, so any sufficiently large prime works.
+Triangulate each small box by ordering the fractional coordinates
+in that box. These triangulations agree on shared faces.
+
+Interpolate $f_0$ affinely from the vertices. Each full-dimensional
+simplex has a chain of successive edges parallel to the $n$ distinct
+coordinate directions. Thus each partial derivative of the interpolant
+on that simplex is a difference quotient of $f_0$ along one such edge.
+Uniform continuity of $\nabla f_0$ on $K$ shows that the gradient
+error in the $\ell^1$ norm tends uniformly to zero over the simplices.
+Choose $m$ so that this error is less than $\eta/(4D)$. With this
+finite triangulation fixed, the affine gradients depend continuously
+on the vertex values. Perturb the values to make them distinct while
+keeping the error less than $\eta/(2D)$. Integrating along the
+pieces of a segment inside individual simplices proves
+\eqref{eq:lipschitz}.
+\end{proof}
+
+Fix $f$ and its triangulation. We consider both strict and weak
+superlevel sets in $K$,
+\[
+                     X_c=\{f>c\},\qquad Y_c=\{f\ge c\}.
+\]
+For either type of set $X$, its components correspond to those of
+the finite graph on the vertices belonging to $X$, with an edge
+whenever two such vertices span a triangulation edge. Indeed, within
+each simplex, set to zero the barycentric weights of vertices outside
+$X$ and renormalize the remaining weights. Affinity ensures that a
+positive total weight remains at every point of $X$. This operation
+agrees on common faces. The segment to the resulting point stays in
+$X$, giving a deformation retraction onto the subcomplex spanned by
+the retained vertices. Connectivity in that subcomplex is determined
+by its edges.
+
+Call a component \emph{marked} if it meets $E$. Connectivity alone
+does not determine whether a growing component has reached $E$.
+The next lemma shows why the second inequality of
+Lemma~\ref{lem:smooth} is needed.
+
+\begin{lemma}\label{lem:mark}
+For $X=X_c$ or $Y_c$, a component $C$ of $X$ is marked if and only
+if it contains a vertex $v$ with $\min_i v_i<0$.
+\end{lemma}
+
+\begin{proof}
+Suppose $C$ is marked. Maximize $f$ on the compact set
+$\overline C\cap E$, taking the closure in $K$. A maximizer $w$
+belongs to $C$. Indeed, it is in $X$ since its value is at least
+that of a point in $C\cap E$, and $C$ is closed relative to $X$.
+
+If $\min_i w_i=0$, choose $i$ with $w_i=0$. By
+\eqref{eq:wall} for $f$, a short segment toward $R_{\cdot i}$ lies
+in $E$, and every point on it other than $w$ has value greater than
+$f(w)$. The entire segment belongs to $X$ and hence to $C$, a
+contradiction. Thus $\min_i w_i<0$. If $w$ lies in the relative
+interior of a positive-dimensional simplex, a short move toward its
+highest vertex increases $f$ while preserving a negative coordinate.
+This gives the same contradiction. Thus $w$ is a vertex. The converse
+follows from the definition of $E$.
+\end{proof}
+
+\section{The self-degree of a component}\label{sec:degree}
+
+For $p\in[0,1]^n$ let $g_i(w,p)$ denote the payoff from quitting
+minus that from continuing at $w$ against $p_{-i}$. More explicitly,
+write $p^{i,b}$ for $p$ with coordinate $i$ set to $b$. Then
+\[
+            g_i(w,p)=H_{p^{i,1}}(w)_i-H_{p^{i,0}}(w)_i .
+\]
+This is continuous in $(w,p)$ and $g_i(w,0)=-w_i$. Let $\Pi$ denote
+coordinatewise projection onto $[0,1]^n$. For $q\in\R^n$ put
+\[
+         N_w(q)=\Pi\bigl(\Pi q+g(w,\Pi q)\bigr),\qquad
+         D_w(q)=q-N_w(q).
+\]
+Every zero of $D_w$ belongs to the cube. Within the cube, the equation
+$D_w(p)=0$ requires $g_i(w,p)\le0$ at $p_i=0$, equality at
+$0<p_i<1$, and $g_i(w,p)\ge0$ at $p_i=1$. These are exactly the
+one-stage Nash conditions.
+
+Write $\deg(D,U,0)$ for the Brouwer degree of a continuous map $D$
+on a bounded open set $U$ at zero, defined when $D$ has no zero on
+$\partial U$. We use normalization, additivity, excision and homotopy
+invariance. Appendix~\ref{sec:appendix} gives a derivation of the
+properties needed here. With $\Omega=(-1,2)^n$ we have
+\begin{equation}\label{eq:total}
+                    \deg(D_w,\Omega,0)=1
+                    \qquad(w\in K).
+\end{equation}
+Indeed, every zero of $q\mapsto q-\lambda N_w(q)$ belongs to
+$[0,1]^n$ for $0\le\lambda\le1$, and at $\lambda=0$ the map is
+the identity.
+
+For an isolated compact group of equilibria at $w$, its degree is
+$\deg(D_w,U,0)$ on any open neighborhood $U$ whose closure lies in
+$\Omega$ and contains no other equilibria. Excision makes the choice
+of $U$ immaterial. The empty group has degree zero.
+
+Let $X$ be a strict or weak superlevel set and let $C$ be a component
+of $X$. For $w\in C$ consider just the equilibria that return to $C$,
+\[
+                 \{p\in\mathcal N(w): H_p(w)\in C\}.
+\]
+
+\begin{lemma}\label{lem:self}
+This group is isolated and compact, and its degree is independent
+of $w\in C$.
+\end{lemma}
+
+\begin{proof}
+Every equilibrium output at $w$ belongs to $X$ by
+\eqref{eq:invariant} and \eqref{eq:nash} for $f$. Since $X$ has
+finitely many components, $C$ is both open and closed relative to
+$X$. Thus the group and its complement in $\mathcal N(w)$ are
+disjoint compact sets.
+
+Choose disjoint open neighborhoods of these two sets with disjoint
+closures in $\Omega$. For all nearby $w'\in C$, each group stays
+in its respective neighborhood. Otherwise, along a sequence
+$w_j\to w$ we could extract equilibria $p_j\to p\in\mathcal N(w)$
+violating this assertion. But $H_{p_j}(w_j)\to H_p(w)$ in $X$, so
+membership in $C$ eventually agrees with that of the limit.
+The degree on the first neighborhood is therefore locally constant
+by stability under uniform perturbations of $D_w$. Connectedness
+of $C$ proves the claim.
+\end{proof}
+
+Denote this \emph{self-degree} by $\iota_X(C)$ and put
+\[
+                  \tau(X)=\sum_{C\in\mathcal C(X)}\iota_X(C),
+\]
+where $\mathcal C(X)$ is the set of components of $X$.
+If $X\subseteq Y$ are superlevel sets and a component $C'$ of $Y$
+satisfies $C'\cap X=C$, then $\iota_Y(C')=\iota_X(C)$. Indeed,
+at any $w\in C$ all equilibrium outputs belong to $X$, so the two
+counts use exactly the same equilibria.
+
+\paragraph{Crossing a vertex level.}
+Let $v$ be a vertex, $c=f(v)$, $X=X_c$ and $Y=Y_c$. Call a component
+of $X$ \emph{incident} to $v$ if it contains a vertex joined to $v$
+by an edge. Let $\mathcal I$ be the set of incident components,
+$d=|\mathcal I|$, and let $C_*$ be the component of $Y$ containing
+$v$. Since $v$ is the only vertex added, the graph description in
+\secref{sec:components} gives
+\[
+                  C_*\cap X=\bigcup_{C\in\mathcal I} C .
+\]
+Every other component of $Y$ meets $X$ in exactly one component
+and retains its self-degree. When $d=0$, $C_*=\{v\}$ is new.
+
+\begin{lemma}[Change in self-degree]\label{lem:merger}
+With $\lambda=\one_{\{\min_i v_i>0\}}$, we have
+\begin{equation}\label{eq:merger}
+                    \tau(Y)-\tau(X)=\lambda(1-d).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+First consider $p=0$. If some $v_i<0$, then $D_v(0)\ne0$, so no
+equilibrium near zero exists for $w$ close to $v$. If all $v_i>0$,
+then $g_i(v,0)=-v_i<0$ for every $i$. For $w$ near $v$ and $q$
+near zero the projection defining $N_w(q)$ therefore gives zero.
+Thus $D_w(q)=q$ there, and $p=0$ has local degree one and output
+$w$. These cases exhaust the possibilities by Lemma~\ref{lem:pl}.
+In either case a fixed ball around zero contains no nonzero
+equilibrium for all $w$ sufficiently close to $v$.
+
+Although $v\notin X$, every nonzero equilibrium at $v$ has output
+in $X$ by strict increase. This remains true for all nearby inputs
+in $K$. Otherwise there would be $w_j\to v$ and nonzero equilibria
+$p_j\in\mathcal N(w_j)$ with $f(H_{p_j}(w_j))\le c$. A subsequence
+would converge to an equilibrium at $v$ outside the fixed ball,
+contradicting strict increase.
+
+For $C\in\mathcal I$, let $b_C$ be the degree at $v$ of the nonzero
+equilibria with output in $C$. This degree persists at nearby inputs
+by the proof of Lemma~\ref{lem:self}, applied outside the fixed ball
+around zero. Each incident component contains points arbitrarily
+close to $v$ along an edge. Evaluating its self-degree at such a
+point, and that of $C_*$ at $v$, gives by additivity
+\[
+       \iota_X(C)=b_C+\lambda,\qquad
+       \iota_Y(C_*)=\sum_{C\in\mathcal I} b_C+\lambda .
+\]
+Subtracting the sum of the old self-degrees from the new one cancels
+all the $b_C$. The equilibrium in which everyone continues contributes
+$\lambda$ once in $Y$ and $d$ times in $X$. This proves
+\eqref{eq:merger}, including the case of an empty sum.
+\end{proof}
+
+\section{Counting unmarked components}\label{sec:finish}
+
+\begin{proof}[Proof of Proposition~\ref{prop:deadline}]
+Let $u(X)$ be the number of unmarked components of $X$. We show
+that $u(X)-\tau(X)$ never decreases as the level falls. Between
+vertex values the retained vertices and edges are unchanged, so
+components correspond, their marks agree by Lemma~\ref{lem:mark},
+and their self-degrees agree by evaluation at the same input.
+
+At a vertex use the notation of Lemma~\ref{lem:merger} and let $m$
+be the number of marked incident components. If some $v_i<0$, all
+incident components meet $E$ near $v$, and $C_*$ is also marked.
+Thus $u$ is unchanged, as is $\tau$ since $\lambda=0$.
+
+If all $v_i>0$, exactly $d-m$ incident components are unmarked.
+By Lemma~\ref{lem:mark}, $C_*$ is unmarked exactly when $m=0$.
+Thus
+\[
+       u(Y)-u(X)=\one_{\{m=0\}}-(d-m),\qquad
+       \tau(Y)-\tau(X)=1-d .
+\]
+Combining the two cases gives
+\[
+       [u(Y)-\tau(Y)]-[u(X)-\tau(X)]
+            =\lambda\max\{m-1,0\}\ge0 .
+\]
+
+Above the highest vertex both counts vanish. At the lowest vertex
+the weak superlevel set is $K$. It is connected and meets $E$, so
+$u(K)=0$. Every equilibrium output lies in $K$, so its sole component
+has self-degree one by \eqref{eq:total}. Hence
+\[
+                       0\le u(K)-\tau(K)=-1 .
+\]
+This contradiction proves $G=0$ whenever $\min_i\mu_i\le0$.
+\end{proof}
+
+\appendix
+\section{Local degree}\label{sec:appendix}
+
+We derive the properties of degree used in \secref{sec:degree}.
+For the general theory see Benevieri, Furi, Pera and Spadini
+\cite[Theorems~3.9 and~3.10]{degree}.
+
+Let $U\subset\R^n$ be a nonempty bounded open set and let
+$D:\R^n\to\R^n$ be continuous with $0\notin D(\partial U)$.
+For this appendix use the Euclidean norm $|\cdot|$. Fix a smooth
+nonnegative function $\varphi$ of integral one with compact support
+in the open unit ball. Write
+\[
+          m=\min_{q\in\partial U}|D(q)|>0 .
+\]
+Choose a smooth $A$ with $\sup_{\overline U}|A-D|<m/4$, for instance
+by convolution with a smooth kernel of sufficiently small support.
+For $0<r<m/2$, set
+\begin{equation}\label{eq:degree}
+             \deg(D,U,0)=
+             \int_U \varphi\bigl(A(q)/r\bigr)
+                         \frac{\det DA(q)}{r^n}\,\mathrm{d}q .
+\end{equation}
+Here $DA$ denotes the derivative of $A$. We verify that this
+formula, with $\varphi$ fixed throughout, has the required properties.
+
+\paragraph{Independence of the approximation and scale.}
+For a smooth family $B_t$ with $|B_t|>1$ on $\partial U$ for all
+$t\in[0,1]$, the integral of $\varphi(B_t)\det DB_t$ is constant.
+Indeed, write $a_j=\partial_{q_j}B_t$, $z=\partial_t B_t$ and
+$J_j=\det(a_1,\ldots,a_{j-1},z,a_{j+1},\ldots,a_n)$. Then
+\begin{equation}\label{eq:divergence}
+ \partial_t\bigl(\varphi(B_t)\det DB_t\bigr)
+          =\sum_{j=1}^n\partial_{q_j}\bigl(\varphi(B_t)J_j\bigr).
+\end{equation}
+For derivatives falling on $\varphi$, this is the determinant identity
+$\sum_j a_j J_j=(\det DB_t)z$, valid also for singular matrices
+by continuity. The terms differentiating $z$ give the time derivative
+of the determinant. The remaining terms cancel in pairs by equality
+of mixed partials and alternation of the determinant. Compactness
+of $\partial U\times[0,1]$ makes all fluxes on the right vanish in
+a common neighborhood of $\partial U$. Extending them by zero outside
+$U$ and integrating each derivative gives zero.
+
+For two choices of $(A,r)$ in \eqref{eq:degree}, interpolate the
+approximations and the radii linearly and apply \eqref{eq:divergence}
+to $B_t=A_t/r_t$. On the boundary $|A_t|>3m/4$ and $r_t<m/2$.
+This proves independence of both choices.
+
+\paragraph{Stability and homotopy invariance.}
+For a map $D'$ uniformly close enough to $D$ on $\overline U$,
+one can use the same smooth approximation and radius for both maps
+in \eqref{eq:degree}. For example, take the approximation error for
+$D$, the distance between the maps, and the radius each less than
+$m/16$. The degrees agree. A continuous homotopy avoiding zero on
+$\partial U$ thus has locally constant degree, hence constant degree
+on its parameter interval.
+
+\paragraph{Excision and additivity.}
+Suppose finitely many disjoint open sets $U_j$ with closures in $U$
+contain between them all zeros in $U$. On the compact complement
+$\overline U\setminus\bigcup_j U_j$, the norm of $D$ has a positive
+minimum. Choose the approximation error and the radius smaller than
+one quarter of this minimum. The integrand in \eqref{eq:degree}
+vanishes on the complement, and the same approximation and radius
+work on each $U_j$. Thus
+\[
+                  \deg(D,U,0)=\sum_j\deg(D,U_j,0).
+\]
+In particular a map without zeros in $\overline U$ has degree zero.
+Excision is the case of one smaller open set. Two neighborhoods
+isolating the same compact group give the same degree by excising
+to a smaller neighborhood in their intersection.
+
+\paragraph{Normalization.}
+If $D(q)=q$ and $0\in U$, take $A=D$ and $r$ small enough that
+the ball of radius $r$ is contained in $U$. A change of variables
+in \eqref{eq:degree} gives degree one. This also computes the local
+degree whenever the map agrees with the identity near zero.
+
+\paragraph{Acknowledgment.}
+The author used OpenAI's Codex to help develop the argument based
+on the degrees of superlevel set components, check steps of the proof,
+and draft and revise the manuscript.
+
+\begin{thebibliography}{9}
+\small
+\setlength{\itemsep}{.3em}
+
+\bibitem{akrs}
+G.~Ashkenazi-Golan, I.~Krasikov, C.~Rainer and E.~Solan.
+\doi{10.1007/s10107-022-01807-6}{Absorption paths and equilibria in quitting games}.
+\emph{Mathematical Programming} \textbf{203} (2024), 735--762.
+
+\bibitem{degree}
+P.~Benevieri, M.~Furi, M.~P.~Pera and M.~Spadini.
+\href{https://arxiv.org/abs/2304.06463}{An introduction to topological degree in Euclidean spaces}.
+arXiv:2304.06463 (2023).
+
+\bibitem{problem}
+M.~Th.~Rassias.
+\doi{10.4171/MAG/38}{Solved and unsolved problems}.
+\emph{European Mathematical Society Magazine} \textbf{121} (2021),
+58--67. Problem~251* by E.~Solan.
+
+\bibitem{simon}
+R.~S.~Simon.
+\doi{10.1287/moor.1110.0524}{A topological approach to quitting games}.
+\emph{Mathematics of Operations Research} \textbf{37} (2012), 180--195.
+
+\bibitem{solan99}
+E.~Solan.
+\doi{10.1287/moor.24.3.669}{Three-player absorbing games}.
+\emph{Mathematics of Operations Research} \textbf{24} (1999), 669--698.
+
+\bibitem{ss}
+E.~Solan and O.~N.~Solan.
+\doi{10.1287/moor.2019.0996}{Quitting games and linear complementarity problems}.
+\emph{Mathematics of Operations Research} \textbf{45} (2020), 434--454.
+
+\bibitem{sv}
+E.~Solan and N.~Vieille.
+\doi{10.1287/moor.26.2.265.10549}{Quitting games}.
+\emph{Mathematics of Operations Research} \textbf{26} (2001), 265--285.
+
+\end{thebibliography}
+\end{document}
